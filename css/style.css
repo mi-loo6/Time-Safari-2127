@@ -91,7 +91,7 @@ small {
   width: 64px;
 }
 .countdown__number {
-  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
+  font-family: "Lexend Mega", "Zen Kaku Gothic New", sans-serif;
   font-size: 30px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -99,13 +99,13 @@ small {
 }
 .countdown__label {
   margin-top: 12px;
-  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
+  font-family: "Lexend Mega", "Zen Kaku Gothic New", sans-serif;
   font-size: 11px;
   letter-spacing: 0.1em;
 }
 .countdown__colon {
   width: 16px;
-  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
+  font-family: "Lexend Mega", "Zen Kaku Gothic New", sans-serif;
   font-size: 14px;
   line-height: 30px;
 }
@@ -149,7 +149,7 @@ small {
 }
 .hero__title {
   margin-top: 16px;
-  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
+  font-family: "Lexend Mega", "Zen Kaku Gothic New", sans-serif;
   font-size: 29px;
   font-weight: 700;
   line-height: 1.2;
@@ -379,7 +379,7 @@ small {
 }
 .receipt__heading-en {
   display: block;
-  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
+  font-family: "Lexend Mega", "Zen Kaku Gothic New", sans-serif;
   font-size: 23px;
   font-weight: 700;
   line-height: 1.2;
@@ -567,7 +567,7 @@ small {
 .band__text {
   flex-shrink: 0;
   padding: 10px 1.4em 10px 0;
-  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
+  font-family: "Lexend Mega", "Zen Kaku Gothic New", sans-serif;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.6;
