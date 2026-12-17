@@ -10,7 +10,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "Noto Sans JP", sans-serif;
+  font-family: "Zen Kaku Gothic New", sans-serif;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.6;
@@ -91,7 +91,7 @@ small {
   width: 64px;
 }
 .countdown__number {
-  font-family: "Lexend Exa", "Noto Sans JP", sans-serif;
+  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
   font-size: 30px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -99,13 +99,13 @@ small {
 }
 .countdown__label {
   margin-top: 12px;
-  font-family: "Lexend Exa", "Noto Sans JP", sans-serif;
+  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
   font-size: 11px;
   letter-spacing: 0.1em;
 }
 .countdown__colon {
   width: 16px;
-  font-family: "Lexend Exa", "Noto Sans JP", sans-serif;
+  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
   font-size: 14px;
   line-height: 30px;
 }
@@ -149,7 +149,7 @@ small {
 }
 .hero__title {
   margin-top: 16px;
-  font-family: "Lexend Exa", "Noto Sans JP", sans-serif;
+  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
   font-size: 29px;
   font-weight: 700;
   line-height: 1.2;
@@ -158,7 +158,7 @@ small {
 .hero__text {
   margin-top: 52px;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 2.55;
   letter-spacing: 0.08em;
 }
@@ -379,7 +379,7 @@ small {
 }
 .receipt__heading-en {
   display: block;
-  font-family: "Lexend Exa", "Noto Sans JP", sans-serif;
+  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
   font-size: 23px;
   font-weight: 700;
   line-height: 1.2;
@@ -447,7 +447,7 @@ small {
   display: block;
   margin-bottom: 8px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
 }
 .receipt__text {
   margin-top: 22px;
@@ -468,7 +468,7 @@ small {
   display: block;
   margin-top: 6px;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.06em;
 }
 
@@ -567,7 +567,7 @@ small {
 .band__text {
   flex-shrink: 0;
   padding: 10px 1.4em 10px 0;
-  font-family: "Lexend Exa", "Noto Sans JP", sans-serif;
+  font-family: "Lexend Exa", "Zen Kaku Gothic New", sans-serif;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.6;
@@ -596,7 +596,7 @@ small {
   height: 48px;
   padding: 0 20px 0 30px;
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: #fff;
   text-decoration: none;
   letter-spacing: 0.12em;
