@@ -12,6 +12,7 @@ body {
   margin: 0;
   font-family: "Noto Sans JP", sans-serif;
   font-size: 13px;
+  font-weight: 700;
   line-height: 1.6;
   color: #231815;
   background-color: #222;
@@ -157,7 +158,7 @@ small {
 .hero__text {
   margin-top: 52px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 2.55;
   letter-spacing: 0.08em;
 }
