@@ -93,7 +93,7 @@ small {
 .countdown__number {
   font-family: "Lexend Mega", "Zen Kaku Gothic New", sans-serif;
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
