@@ -165,7 +165,7 @@ small {
 }
 .hero__visual {
   position: relative;
-  height: 370px;
+  aspect-ratio: 375/340;
   margin-top: 30px;
 }
 .hero__visual--pop .hero__animal {
@@ -190,27 +190,27 @@ small {
   transform-origin: 50% 100%;
 }
 .hero__animal--bat {
-  bottom: 216px;
-  left: 238px;
-  width: 112px;
+  bottom: 62.9411764706%;
+  left: 53.3333333333%;
+  width: 29.8666666667%;
   transform-origin: 50% 50%;
 }
 .hero__animal--dinosaur {
-  bottom: 30px;
-  left: -165px;
-  width: 440px;
+  bottom: 9.4117647059%;
+  left: -23.4666666667%;
+  width: 81.6%;
 }
 .hero__animal--mammoth {
-  bottom: -11px;
-  left: 35.7%;
-  width: 323px;
+  bottom: -4.1176470588%;
+  left: 35.4666666667%;
+  width: 88.6666666667%;
 }
 .hero__wave {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 110px;
+  height: 32.3529411765%;
   fill: #02b1b5;
 }
 

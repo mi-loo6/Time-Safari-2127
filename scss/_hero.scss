@@ -1,7 +1,23 @@
 // ==========================================================
 // hero（ロゴ・イントロ・生き物のビジュアル）
 // ==========================================================
+@use "sass:math";
 @use "variables" as *;
+
+// 動物エリアのデザイン上の大きさ（横幅375pxのデザインで測った値）
+// エリア全体を画面幅に合わせて拡大・縮小するので、中身は % で指定する
+$visual-w: 375;
+$visual-h: 340;
+
+// デザインのpx → エリアの横幅に対する%
+@function vx($px) {
+  @return math.percentage(math.div($px, $visual-w));
+}
+
+// デザインのpx → エリアの高さに対する%
+@function vy($px) {
+  @return math.percentage(math.div($px, $visual-h));
+}
 
 .hero {
   position: relative;
@@ -65,7 +81,7 @@
   // 恐竜・マンモス・コウモリ＋波
   &__visual {
     position: relative;
-    height: 370px;
+    aspect-ratio: #{$visual-w} / #{$visual-h}; // 画面幅に合わせて高さも伸び縮み
     margin-top: 30px;
 
     // 登場前（JSが付ける）：動物を隠しておく
@@ -101,26 +117,26 @@
     max-width: none;
     transform-origin: 50% 100%; // 足元を中心に弾む
 
-    // 位置は下端（波の下）を基準に指定
+    // 数字はデザイン（横幅375px）で測ったpx。位置は下端（波の下）が基準
     &--bat {
-      bottom: 216px;
-      left: 238px; // 恐竜の頭と重ならない位置
-      width: 112px;
+      bottom: vy(214);
+      left: vx(200);
+      width: vx(112);
       transform-origin: 50% 50%; // 飛んでいるので真ん中を中心に
     }
 
     // しっぽは画面の左にはみ出させる
     &--dinosaur {
-      bottom: 30px;
-      left: -165px; // 画面幅が変わっても見え方が同じになるよう px で指定
-      width: 440px;
+      bottom: vy(32);
+      left: vx(-88);
+      width: vx(306);
     }
 
     // 体の後ろ半分は画面の右にはみ出させる
     &--mammoth {
-      bottom: -11px;
-      left: 35.7%;
-      width: 323px;
+      bottom: vy(-14);
+      left: vx(133);
+      width: vx(332.5);
     }
   }
 
@@ -129,7 +145,7 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 110px;
+    height: vy(110);
     fill: $color-teal;
   }
 }
