@@ -1,0 +1,12 @@
+// ==========================================================
+// page（ページ全体の枠）
+// スマホデザインなので、PCでは中央に幅を絞って表示
+// ==========================================================
+@use "variables" as *;
+
+.page {
+  max-width: $page-max-width;
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: $color-red;
+}

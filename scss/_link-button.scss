@@ -1,0 +1,56 @@
+// ==========================================================
+// link-button（白枠のカプセル型リンク）
+// ==========================================================
+@use "variables" as *;
+@use "mixins" as *;
+
+.link-button {
+  $root: &;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 20px 0 30px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: $color-white;
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  border: 1.5px solid $color-white;
+  border-radius: 999px;
+  transition: background-color 0.3s, color 0.3s;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    color: $color-red;
+    background-color: $color-white;
+    border-radius: 50%;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  @include hover {
+    color: $color-red;
+    background-color: $color-white;
+
+    #{$root}__icon {
+      color: $color-white;
+      background-color: $color-red;
+      transform: translateX(3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-white;
+    outline-offset: 3px;
+  }
+}

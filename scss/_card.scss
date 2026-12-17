@@ -1,0 +1,95 @@
+// ==========================================================
+// card（タップで裏返るクイズカード）
+// ==========================================================
+@use "variables" as *;
+
+.card {
+  $root: &;
+
+  display: block;
+  width: 204px;
+  height: 274px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  perspective: 1000px;
+
+  &__inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s $easing;
+    transform-style: preserve-3d;
+  }
+
+  &__face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px;
+    overflow: hidden;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    // 表：白地にオレンジの文字
+    &--front {
+      color: $color-orange;
+      background-color: $color-white;
+
+      #{$root}__emblem {
+        color: #fdebe7;
+      }
+    }
+
+    // 裏：ティール地に白の文字
+    &--back {
+      color: $color-white;
+      background-color: $color-teal;
+      transform: rotateY(180deg);
+
+      #{$root}__emblem {
+        color: rgba(0, 0, 0, 0.07);
+      }
+    }
+  }
+
+  &__emblem {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 180px;
+    max-width: none;
+    transform: translate(-50%, -50%);
+  }
+
+  &__text {
+    position: relative;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.75;
+    text-align: center;
+    letter-spacing: 0.1em;
+
+    &--answer {
+      line-height: 2.2;
+    }
+  }
+
+  // 裏返った状態（JSで付け外し）
+  &--flipped {
+    #{$root}__inner {
+      transform: rotateY(180deg);
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-white;
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+}

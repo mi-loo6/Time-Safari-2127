@@ -1,0 +1,55 @@
+// ==========================================================
+// band（斜めに流れる「TIME SAFARI」の帯）
+// ==========================================================
+@use "variables" as *;
+@use "mixins" as *;
+
+.band {
+  position: absolute;
+  top: 0;
+  left: -15%;
+  z-index: 2;
+  width: 130%;
+  overflow: hidden;
+  background-color: $color-white;
+  transform: translateY(-50%) rotate(8deg);
+
+  &__track {
+    display: flex;
+    width: max-content;
+    animation: band-marquee 24s linear infinite;
+  }
+
+  &__group {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    flex-shrink: 0;
+    padding: 10px 1.4em 10px 0;
+    font-family: $font-en;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: $color-red;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  @include reduced-motion {
+    &__track {
+      animation: none;
+    }
+  }
+}
+
+@keyframes band-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}

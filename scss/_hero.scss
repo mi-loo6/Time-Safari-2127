@@ -1,0 +1,104 @@
+// ==========================================================
+// hero（ロゴ・イントロ・生き物のビジュアル）
+// ==========================================================
+@use "variables" as *;
+
+.hero {
+  position: relative;
+  z-index: 1;
+  margin-top: -$radius-section; // カウントダウンの上に角丸で重ねる
+  padding-top: 60px;
+  overflow: hidden;
+  color: $color-white;
+  text-align: center;
+  background-color: $color-red;
+  border-radius: $radius-section $radius-section 0 0;
+
+  &__logo {
+    width: 255px;
+    margin: 0 auto;
+  }
+
+  &__intro {
+    position: relative;
+    margin-top: 40px;
+    padding: 0 20px;
+  }
+
+  // 背景の透かしエンブレム
+  &__emblem {
+    position: absolute;
+    top: 56%;
+    left: 50%;
+    z-index: -1;
+    width: 420px;
+    max-width: none;
+    color: rgba(0, 0, 0, 0.06);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  &__catch {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.75;
+    letter-spacing: 0.2em;
+  }
+
+  &__title {
+    margin-top: 16px;
+    font-family: $font-en;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+  }
+
+  &__text {
+    margin-top: 52px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 2.55;
+    letter-spacing: 0.08em;
+  }
+
+  // 恐竜・マンモス・コウモリ＋波
+  &__visual {
+    position: relative;
+    height: 335px;
+    margin-top: 30px;
+  }
+
+  &__animal {
+    position: absolute;
+    z-index: 1;
+    max-width: none;
+
+    &--bat {
+      top: 20px;
+      left: 54.6%;
+      width: 95px;
+    }
+
+    &--dinosaur {
+      top: 62px;
+      left: -10px;
+      width: 190px;
+    }
+
+    &--mammoth {
+      top: 117px;
+      left: 38.6%;
+      width: 235px;
+    }
+  }
+
+  &__wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    fill: $color-teal;
+  }
+}

@@ -1,0 +1,52 @@
+// ==========================================================
+// playstyle（プリンターからレシートが出てくるセクション）
+// ==========================================================
+@use "variables" as *;
+
+.playstyle {
+  position: relative;
+  z-index: 2;
+  margin-top: -1px; // 波との継ぎ目の隙間対策
+  padding-top: 55px;
+  overflow: hidden;
+  background-color: $color-teal;
+  border-radius: 0 0 $radius-section $radius-section;
+
+  &__printer {
+    position: relative;
+    width: 88%;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  // プリンターの排出口
+  &__slot {
+    position: relative;
+    height: 60px;
+    background: linear-gradient(#f2f2f4 0%, #d3d3d7 60%, #b9b9be 100%);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+    // 紙が出てくるスリット
+    &::before {
+      position: absolute;
+      top: 27px;
+      left: 50%;
+      width: 91%;
+      height: 6px;
+      content: "";
+      background-color: #3a3a3a;
+      border-radius: 3px;
+      transform: translateX(-50%);
+    }
+  }
+
+  // レシート（スリットの位置から下に伸びる）
+  &__papers {
+    position: relative;
+    z-index: 1;
+    width: 83.3%;
+    margin: -30px auto 0;
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+  }
+}

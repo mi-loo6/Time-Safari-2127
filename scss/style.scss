@@ -1,0 +1,23 @@
+// ==========================================================
+// TIME SAFARI
+// エントリーファイル：各パーツを読み込んで css/style.css に出力
+// ==========================================================
+
+// 基本設定
+@use "base";
+
+// レイアウト（ページ全体）
+@use "page";
+
+// セクション
+@use "countdown";
+@use "hero";
+@use "playstyle";
+@use "quiz";
+@use "footer";
+
+// パーツ
+@use "receipt";
+@use "card";
+@use "band";
+@use "link-button";

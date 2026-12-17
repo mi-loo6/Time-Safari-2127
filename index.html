@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TIME SAFARI | 2127年のタイムトリップアトラクション</title>
+  <meta name="description" content="時空を超えた冒険を通して、生き物たちの進化や変化を楽しみながら、今ある自然や命の大切さを発見するタイムトリップアトラクション「TIME SAFARI」。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- 共通で使うエンブレム（透かし模様） -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="emblem" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor">
+        <circle cx="100" cy="100" r="78" stroke-width="12" />
+        <circle cx="100" cy="100" r="60" stroke-width="3" />
+        <ellipse cx="100" cy="100" rx="98" ry="30" stroke-width="5" transform="rotate(-22 100 100)" />
+        <path d="M58 58l8 8M142 58l-8 8M58 142l8-8M142 142l-8-8" stroke-width="4" stroke-linecap="round" />
+      </g>
+      <g fill="currentColor">
+        <path d="M100 2l6 15 10 5-10 5-6 15-6-15-10-5 10-5z" />
+        <path d="M100 162l6 15 10 5-10 5-6 15-6-15-10-5 10-5z" />
+        <path d="M118 62c-26-4-46 10-46 30 0 16 14 22 28 26 12 4 18 8 16 16-2 8-14 12-30 8 18 12 46 4 48-16 2-16-12-22-26-26-12-4-18-8-14-16 4-8 14-12 24-22z" />
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="page">
+    <!-- カウントダウン -->
+    <section class="countdown" data-countdown="2027-02-06T10:00:00+09:00" aria-label="開園までのカウントダウン">
+      <p class="countdown__lead">開園まであと</p>
+      <div class="countdown__timer" role="timer">
+        <div class="countdown__unit">
+          <span class="countdown__number" data-countdown-unit="days">00</span>
+          <span class="countdown__label">DAYS</span>
+        </div>
+        <span class="countdown__colon" aria-hidden="true">:</span>
+        <div class="countdown__unit">
+          <span class="countdown__number" data-countdown-unit="hours">00</span>
+          <span class="countdown__label">HOURS</span>
+        </div>
+        <span class="countdown__colon" aria-hidden="true">:</span>
+        <div class="countdown__unit">
+          <span class="countdown__number" data-countdown-unit="minutes">00</span>
+          <span class="countdown__label">MIN</span>
+        </div>
+        <span class="countdown__colon" aria-hidden="true">:</span>
+        <div class="countdown__unit">
+          <span class="countdown__number" data-countdown-unit="seconds">00</span>
+          <span class="countdown__label">SEC</span>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- メインビジュアル / イントロ -->
+      <section class="hero">
+        <h1 class="hero__logo">
+          <img src="img/logo.png" alt="TIME SAFARI 探検！考察！大発見！" width="510" height="330">
+        </h1>
+
+        <div class="hero__intro">
+          <svg class="hero__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+          <p class="hero__catch">2127年の<br>タイムトリップアトラクション</p>
+          <p class="hero__title">TIME SAFARI</p>
+          <p class="hero__text">
+            「生物保全」や「環境問題」と聞くと、<br>
+            少し難しくて、自分には<br>
+            遠い話のように感じませんか？<br>
+            生き物の進化や環境の変化は、<br>
+            何百年、何万年という長い時間をかけて<br>
+            起こるため、普段の生活では<br>
+            なかなか実感できません。<br>
+            時空を超えた冒険を通して、<br>
+            生き物たちの進化や変化を楽しみながら、<br>
+            今ある自然や命の大切さを発見してみよう！
+          </p>
+        </div>
+
+        <div class="hero__visual">
+          <img class="hero__animal hero__animal--bat" src="img/bat.png" alt="" width="190" height="210">
+          <img class="hero__animal hero__animal--dinosaur" src="img/dinosaur.png" alt="" width="380" height="460">
+          <img class="hero__animal hero__animal--mammoth" src="img/mammoth.png" alt="" width="470" height="430">
+          <svg class="hero__wave" viewBox="0 0 375 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M0 45C40 15 70 0 100 5c60 10 120 100 200 95 30-2 55-8 75-18v28H0z" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- プレイスタイル -->
+      <section class="playstyle">
+        <div class="playstyle__printer">
+          <div class="playstyle__slot" aria-hidden="true"></div>
+
+          <div class="playstyle__papers">
+            <article class="receipt">
+              <div class="receipt__deco" aria-hidden="true">
+                <svg class="receipt__emblem" viewBox="0 0 200 200" focusable="false"><use href="#emblem" /></svg>
+              </div>
+
+              <h2 class="receipt__heading">
+                <span class="receipt__heading-en">PLAY STYLE</span>
+                <span class="receipt__heading-ja">プレイスタイル</span>
+              </h2>
+
+              <div class="receipt__image">
+                <img src="img/playstyle01.jpg" alt="砂漠を歩くマンモスのシルエット" width="470" height="240">
+              </div>
+
+              <p class="receipt__procedure">procedure No.0001</p>
+
+              <h3 class="receipt__title">
+                <span class="receipt__title-sub">気になる生物に</span>
+                サーチライトを当てよう
+              </h3>
+
+              <p class="receipt__text">タイムトリップをする時代は、自分で選択もランダムも可能！気になる生き物の生体を調査しよう！！</p>
+
+              <div class="receipt__barcode">
+                <img class="receipt__barcode-image" src="img/barcode.svg" alt="" width="216" height="28">
+                <span class="receipt__barcode-text">TIME SAFARI</span>
+              </div>
+            </article>
+
+            <div class="receipt receipt--next" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- クイズカード -->
+      <section class="quiz">
+        <h2 class="quiz__heading">気になるカードをタップ</h2>
+
+        <div class="quiz__rows">
+          <div class="quiz__row">
+            <ul class="quiz__track" data-marquee>
+              <li class="quiz__item">
+                <button class="card" type="button" aria-pressed="false">
+                  <span class="card__inner">
+                    <span class="card__face card__face--front">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text">コアラはなぜ、<br>有毒なユーカリを主食に<br>している？</span>
+                    </span>
+                    <span class="card__face card__face--back">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text card__text--answer">ユーカリの毒を<br>分解できる腸内細菌を<br>もっているから。<br>ライバルが少ない<br>エサを独り占めできる。</span>
+                    </span>
+                  </span>
+                </button>
+              </li>
+              <li class="quiz__item">
+                <button class="card" type="button" aria-pressed="false">
+                  <span class="card__inner">
+                    <span class="card__face card__face--front">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text">キリンの首は<br>なぜ長くなった？</span>
+                    </span>
+                    <span class="card__face card__face--back">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text card__text--answer">高い木の葉を食べられ、<br>オス同士の争いにも<br>有利だったためと<br>考えられている。</span>
+                    </span>
+                  </span>
+                </button>
+              </li>
+              <li class="quiz__item">
+                <button class="card" type="button" aria-pressed="false">
+                  <span class="card__inner">
+                    <span class="card__face card__face--front">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text">ホッキョクグマの<br>毛が白く見える<br>のはなぜ？</span>
+                    </span>
+                    <span class="card__face card__face--back">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text card__text--answer">毛は透明で中が空洞。<br>光が散乱して白く見え、<br>雪の中で目立ちにくい。</span>
+                    </span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="quiz__row quiz__row--reverse">
+            <ul class="quiz__track" data-marquee>
+              <li class="quiz__item">
+                <button class="card" type="button" aria-pressed="false">
+                  <span class="card__inner">
+                    <span class="card__face card__face--front">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text">寒冷地に暮らす<br>マンモス耳が<br>小さいのはなぜ？</span>
+                    </span>
+                    <span class="card__face card__face--back">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text card__text--answer">耳が小さいと、<br>身体の表面から<br>熱が逃げるのを<br>抑えやすい。<br>寒冷地の生物に<br>よく見られる特徴だ。</span>
+                    </span>
+                  </span>
+                </button>
+              </li>
+              <li class="quiz__item">
+                <button class="card" type="button" aria-pressed="false">
+                  <span class="card__inner">
+                    <span class="card__face card__face--front">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text">コウモリはなぜ<br>暗闇でも<br>ぶつからない？</span>
+                    </span>
+                    <span class="card__face card__face--back">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text card__text--answer">超音波を出し、<br>はね返ってくる音で<br>まわりの様子を<br>知ることができるから。</span>
+                    </span>
+                  </span>
+                </button>
+              </li>
+              <li class="quiz__item">
+                <button class="card" type="button" aria-pressed="false">
+                  <span class="card__inner">
+                    <span class="card__face card__face--front">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text">ティラノサウルスの<br>腕はなぜ<br>小さい？</span>
+                    </span>
+                    <span class="card__face card__face--back">
+                      <svg class="card__emblem" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><use href="#emblem" /></svg>
+                      <span class="card__text card__text--answer">巨大な頭とあごで<br>獲物をしとめたため、<br>腕は小さくなったと<br>考えられている。</span>
+                    </span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+      <div class="band" aria-hidden="true">
+        <div class="band__track">
+          <div class="band__group">
+            <span class="band__text">TIME SAFARI</span>
+            <span class="band__text">TIME SAFARI</span>
+            <span class="band__text">TIME SAFARI</span>
+            <span class="band__text">TIME SAFARI</span>
+          </div>
+          <div class="band__group">
+            <span class="band__text">TIME SAFARI</span>
+            <span class="band__text">TIME SAFARI</span>
+            <span class="band__text">TIME SAFARI</span>
+            <span class="band__text">TIME SAFARI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__inner">
+        <p class="footer__logo">
+          <img src="img/logo.png" alt="TIME SAFARI 探検！考察！大発見！" width="510" height="330">
+        </p>
+
+        <ul class="footer__links">
+          <li class="footer__link-item">
+            <a class="link-button" href="#" target="_blank" rel="noopener">
+              <span class="link-button__text">公式 X</span>
+              <span class="link-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /></svg>
+              </span>
+            </a>
+          </li>
+          <li class="footer__link-item">
+            <a class="link-button" href="#" target="_blank" rel="noopener">
+              <span class="link-button__text">未来創造展 公式サイト</span>
+              <span class="link-button__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" /></svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <p class="footer__copyright"><small>未来創造展_HAL427</small></p>
+    </footer>
+  </div>
+</body>
+</html>

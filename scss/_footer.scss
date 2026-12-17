@@ -1,0 +1,36 @@
+// ==========================================================
+// footer
+// ==========================================================
+@use "variables" as *;
+
+.footer {
+  position: relative;
+  color: $color-white;
+  background-color: $color-red;
+
+  &__inner {
+    padding: 115px 50px 78px;
+  }
+
+  &__logo {
+    width: 175px;
+    margin: 0 auto;
+  }
+
+  &__links {
+    display: grid;
+    gap: 15px;
+    max-width: 300px;
+    margin: 45px auto 0;
+  }
+
+  &__copyright {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    background-color: $color-teal;
+  }
+}

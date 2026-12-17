@@ -1,0 +1,24 @@
+// ==========================================================
+// 変数
+// ==========================================================
+
+// カラー
+$color-red: #d52218;
+$color-orange: #ec3a19;
+$color-teal: #02b1b5;
+$color-cyan: #8ae6f0;
+$color-dark: #222;
+$color-text: #231815;
+$color-white: #fff;
+
+// フォント
+$font-ja: "Noto Sans JP", sans-serif;
+$font-en: "Lexend Exa", "Noto Sans JP", sans-serif;
+$font-serif: "Noto Serif", serif;
+
+// サイズ
+$page-max-width: 500px;   // PCで見たときのページ最大幅
+$radius-section: 50px;    // セクションの角丸
+
+// アニメーション
+$easing: cubic-bezier(0.4, 0.2, 0.2, 1);
