@@ -11,6 +11,7 @@ html {
 body {
   margin: 0;
   font-family: "Noto Sans JP", sans-serif;
+  font-size: 13px;
   line-height: 1.6;
   color: #231815;
   background-color: #222;
