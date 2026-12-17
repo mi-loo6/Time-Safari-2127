@@ -63,7 +63,90 @@
     });
   };
 
+  // ----------------------------------------------------------
+  // プレイスタイル：スクロールでレシートが1枚ずつ印刷されて出てくる
+  // 1枚目が出る → 止まる → 2枚目が出て1枚目を下へ押し出す → 止まる → 3枚目…
+  // ----------------------------------------------------------
+  const initPlaystyle = () => {
+    const section = document.querySelector('[data-playstyle]');
+    if (!section) return;
+
+    const papers = section.querySelector('[data-playstyle-papers]');
+    const receipts = Array.from(papers.children);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const HOLD = 0.7; // 1枚出し終わってから次が出るまでの「止まる」長さ（出てくる長さ＝1）
+    let stops = []; // 帯の位置（translateY）。[全部隠れた状態, 1枚目, 2枚目, 3枚目]
+    let ticking = false;
+
+    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+    const clamp = (n) => Math.min(Math.max(n, 0), 1);
+
+    // 各レシートの上端がスリットに来る位置を測る
+    const measure = () => {
+      stops = [
+        -(papers.offsetHeight + 20),
+        ...receipts.map((receipt) => -receipt.offsetTop),
+      ];
+    };
+
+    // スクロール量（0〜1）→ 帯の位置
+    const getY = (progress) => {
+      const moves = stops.length - 1;
+      const unit = 1 + HOLD;
+      const x = progress * moves * unit;
+      const i = Math.min(Math.floor(x / unit), moves - 1);
+      const t = easeInOut(Math.min((x - i * unit) / 1, 1));
+      return stops[i] + (stops[i + 1] - stops[i]) * t;
+    };
+
+    const update = () => {
+      ticking = false;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // セクションが画面の半分まで来たら印刷スタート、セクションの下端が画面の下に来たら終わり
+      const start = vh * 0.5;
+      const progress = clamp((start - rect.top) / (rect.height - vh + start));
+      papers.style.transform = `translateY(${getY(progress)}px)`;
+    };
+
+    const requestUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    const refresh = () => {
+      measure();
+      update();
+    };
+
+    const enable = () => {
+      section.classList.add('playstyle--animated');
+      refresh();
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener('resize', refresh);
+    };
+
+    const disable = () => {
+      section.classList.remove('playstyle--animated');
+      papers.style.transform = '';
+      window.removeEventListener('scroll', requestUpdate);
+      window.removeEventListener('resize', refresh);
+    };
+
+    // 「動きを減らす」設定のときは動かさない（設定が途中で変わっても対応）
+    const apply = () => (reducedMotion.matches ? disable() : enable());
+    reducedMotion.addEventListener('change', apply);
+    apply();
+
+    // 画像やフォントの読み込みで高さが変わったら測り直す
+    window.addEventListener('load', () => !reducedMotion.matches && refresh());
+    document.fonts?.ready.then(() => !reducedMotion.matches && refresh());
+  };
+
   initCountdown();
   initMarquee();
   initCards();
+  initPlaystyle();
 })();

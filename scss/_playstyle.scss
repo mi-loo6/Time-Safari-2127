@@ -1,16 +1,37 @@
 // ==========================================================
 // playstyle（プリンターからレシートが出てくるセクション）
+//
+// ・JSが動く端末：スクロールの間だけ画面に固定（sticky）して、
+//   レシートが1枚ずつ印刷されて出てくる（.playstyle--animated）
+// ・JSが動かない／「動きを減らす」設定の端末：3枚を縦に並べて表示
 // ==========================================================
 @use "variables" as *;
 
+$slit-y: 30px;        // 排出口の上端からスリットの中心までの距離
+$paper-gap: 37px;     // レシートとレシートの間隔
+$scroll-length: 300svh; // アニメーションにかけるスクロール量
+
 .playstyle {
+  $root: &;
+
   position: relative;
   z-index: 2;
   margin-top: -1px; // 波との継ぎ目の隙間対策
-  padding-top: 55px;
+  padding: 55px 0 calc(#{$radius-section} + 40px);
   overflow: hidden;
+  overflow: clip; // sticky を効かせるため hidden ではなく clip（対応していない古いブラウザは hidden）
   background-color: $color-teal;
   border-radius: 0 0 $radius-section $radius-section;
+
+  // 見出し（画面には出さず、読み上げ用に1つだけ置く）
+  &__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 
   &__printer {
     position: relative;
@@ -30,7 +51,7 @@
     // 紙が出てくるスリット
     &::before {
       position: absolute;
-      top: 27px;
+      top: $slit-y - 3px;
       left: 50%;
       width: 91%;
       height: 6px;
@@ -41,12 +62,49 @@
     }
   }
 
-  // レシート（スリットの位置から下に伸びる）
-  &__papers {
+  // 紙が見える範囲（スリットより上ははみ出させない）
+  &__feed {
     position: relative;
     z-index: 1;
+    margin-top: -$slit-y;
+    padding-bottom: 20px; // 最後のレシートのギザギザと影の分
+    overflow: hidden;
+  }
+
+  // レシートの帯
+  &__papers {
+    display: flex;
+    flex-direction: column;
+    gap: $paper-gap;
     width: 83.3%;
-    margin: -30px auto 0;
+    margin: 0 auto;
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+  }
+
+  // ----------------------------------------------------------
+  // アニメーションあり（JSが付けるクラス）
+  // ----------------------------------------------------------
+  &--animated {
+    height: calc(100svh + #{$scroll-length});
+    padding: 0;
+
+    #{$root}__inner {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding-top: 24px;
+    }
+
+    // スリットから画面の下まで
+    #{$root}__feed {
+      height: calc(100svh - 24px - 60px + #{$slit-y});
+      padding-bottom: 0;
+    }
+
+    // 1枚目を帯のいちばん下にして、上（プリンター側）に2枚目・3枚目を並べる
+    #{$root}__papers {
+      flex-direction: column-reverse;
+      will-change: transform;
+    }
   }
 }

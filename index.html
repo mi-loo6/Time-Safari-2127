@@ -92,41 +92,106 @@
       </section>
 
       <!-- プレイスタイル -->
-      <section class="playstyle">
-        <div class="playstyle__printer">
-          <div class="playstyle__slot" aria-hidden="true"></div>
+      <!-- スクロールに合わせて、レシートが1枚ずつ印刷されて出てくる（js/main.js の initPlaystyle） -->
+      <section class="playstyle" data-playstyle>
+        <h2 class="playstyle__title">PLAY STYLE（プレイスタイル）</h2>
 
-          <div class="playstyle__papers">
-            <article class="receipt">
-              <div class="receipt__deco" aria-hidden="true">
-                <svg class="receipt__emblem" viewBox="0 0 200 200" focusable="false"><use href="#emblem" /></svg>
+        <div class="playstyle__inner">
+          <div class="playstyle__printer">
+            <div class="playstyle__slot" aria-hidden="true"></div>
+
+            <!-- 紙が見える範囲（スリットより上は隠す） -->
+            <div class="playstyle__feed">
+              <!-- レシートの帯。HTMLの順番＝出てくる順番 -->
+              <div class="playstyle__papers" data-playstyle-papers>
+                <article class="receipt">
+                  <div class="receipt__deco" aria-hidden="true">
+                    <svg class="receipt__emblem" viewBox="0 0 200 200" focusable="false"><use href="#emblem" /></svg>
+                  </div>
+
+                  <p class="receipt__heading" aria-hidden="true">
+                    <span class="receipt__heading-en">PLAY STYLE</span>
+                    <span class="receipt__heading-ja">プレイスタイル</span>
+                  </p>
+
+                  <div class="receipt__image">
+                    <img src="img/playstyle01.jpg" alt="ジャングルにいる動物のシルエットをサーチライトで照らしている様子" width="470" height="240">
+                  </div>
+
+                  <p class="receipt__procedure">procedure No.0001</p>
+
+                  <h3 class="receipt__title">
+                    <span class="receipt__title-sub">気になる生物に</span>
+                    サーチライトを当てよう
+                  </h3>
+
+                  <p class="receipt__text">タイムトリップをする時代は、自分で選択もランダムも可能！気になる生き物の生体を調査しよう！！</p>
+
+                  <div class="receipt__barcode">
+                    <img class="receipt__barcode-image" src="img/barcode.svg" alt="" width="216" height="28">
+                    <span class="receipt__barcode-text">TIME SAFARI</span>
+                  </div>
+                </article>
+
+                <article class="receipt">
+                  <div class="receipt__deco" aria-hidden="true">
+                    <svg class="receipt__emblem" viewBox="0 0 200 200" focusable="false"><use href="#emblem" /></svg>
+                  </div>
+
+                  <p class="receipt__heading" aria-hidden="true">
+                    <span class="receipt__heading-en">PLAY STYLE</span>
+                    <span class="receipt__heading-ja">プレイスタイル</span>
+                  </p>
+
+                  <div class="receipt__image">
+                    <img src="img/playstyle02.jpg" alt="フクロオオツメグマの調査書の画面" width="470" height="240">
+                  </div>
+
+                  <p class="receipt__procedure">procedure No.0002</p>
+
+                  <h3 class="receipt__title">
+                    <span class="receipt__title-sub">見つけた動物の</span>
+                    調査情報を確認！
+                  </h3>
+
+                  <p class="receipt__text">サーチライトを当てた動物の調査書が出現！！進化の過程や特徴を確認しよう！</p>
+
+                  <div class="receipt__barcode">
+                    <img class="receipt__barcode-image" src="img/barcode.svg" alt="" width="216" height="28">
+                    <span class="receipt__barcode-text">TIME SAFARI</span>
+                  </div>
+                </article>
+
+                <article class="receipt">
+                  <div class="receipt__deco" aria-hidden="true">
+                    <svg class="receipt__emblem" viewBox="0 0 200 200" focusable="false"><use href="#emblem" /></svg>
+                  </div>
+
+                  <p class="receipt__heading" aria-hidden="true">
+                    <span class="receipt__heading-en">PLAY STYLE</span>
+                    <span class="receipt__heading-ja">プレイスタイル</span>
+                  </p>
+
+                  <div class="receipt__image">
+                    <img src="img/playstyle03.jpg" alt="コアラについての3択クイズの画面" width="470" height="240">
+                  </div>
+
+                  <p class="receipt__procedure">procedure No.0003</p>
+
+                  <h3 class="receipt__title">
+                    <span class="receipt__title-sub">見つけた動物の</span>
+                    クイズに答えよう！
+                  </h3>
+
+                  <p class="receipt__text">アトラクションの最後に、クイズに答えよう！アトラクション体験後にあなただけのオリジナル調査書がもらえる！！</p>
+
+                  <div class="receipt__barcode">
+                    <img class="receipt__barcode-image" src="img/barcode.svg" alt="" width="216" height="28">
+                    <span class="receipt__barcode-text">TIME SAFARI</span>
+                  </div>
+                </article>
               </div>
-
-              <h2 class="receipt__heading">
-                <span class="receipt__heading-en">PLAY STYLE</span>
-                <span class="receipt__heading-ja">プレイスタイル</span>
-              </h2>
-
-              <div class="receipt__image">
-                <img src="img/playstyle01.jpg" alt="砂漠を歩くマンモスのシルエット" width="470" height="240">
-              </div>
-
-              <p class="receipt__procedure">procedure No.0001</p>
-
-              <h3 class="receipt__title">
-                <span class="receipt__title-sub">気になる生物に</span>
-                サーチライトを当てよう
-              </h3>
-
-              <p class="receipt__text">タイムトリップをする時代は、自分で選択もランダムも可能！気になる生き物の生体を調査しよう！！</p>
-
-              <div class="receipt__barcode">
-                <img class="receipt__barcode-image" src="img/barcode.svg" alt="" width="216" height="28">
-                <span class="receipt__barcode-text">TIME SAFARI</span>
-              </div>
-            </article>
-
-            <div class="receipt receipt--next" aria-hidden="true"></div>
+            </div>
           </div>
         </div>
       </section>

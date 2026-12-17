@@ -8,5 +8,6 @@
   max-width: $page-max-width;
   margin: 0 auto;
   overflow: hidden;
+  overflow: clip; // プレイスタイルの sticky を効かせるため clip（古いブラウザは hidden）
   background-color: $color-red;
 }

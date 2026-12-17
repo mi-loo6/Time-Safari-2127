@@ -11,30 +11,26 @@ $zigzag-size: 12px; // ギザギザ1つ分の幅
   color: $color-text;
   background-color: $color-white;
 
-  // 下端のギザギザ（ちぎった跡）
+  // 上端・下端のギザギザ（ちぎった跡）
+  &::before,
   &::after {
     position: absolute;
-    top: 100%;
     left: 0;
     width: 100%;
     height: $zigzag-size * 0.5;
     content: "";
-    background-image: conic-gradient(from 135deg at top, transparent 90deg, $color-white 0);
     background-repeat: repeat-x;
     background-size: $zigzag-size 100%;
   }
 
-  // 次のレシートの頭（上端がギザギザ）
-  &--next {
-    height: 60px;
-    margin-top: 37px;
-    padding: 0;
+  &::before {
+    bottom: 100%;
+    background-image: conic-gradient(from -45deg at bottom, transparent 90deg, $color-white 0);
+  }
 
-    &::after {
-      top: auto;
-      bottom: 100%;
-      background-image: conic-gradient(from -45deg at bottom, transparent 90deg, $color-white 0);
-    }
+  &::after {
+    top: 100%;
+    background-image: conic-gradient(from 135deg at top, transparent 90deg, $color-white 0);
   }
 
   // 透かしエンブレム（紙からはみ出た部分は隠す）
