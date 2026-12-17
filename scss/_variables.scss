@@ -24,3 +24,4 @@ $radius-section: 50px;    // セクションの角丸
 
 // アニメーション
 $easing: cubic-bezier(0.4, 0.2, 0.2, 1);
+$easing-pop: cubic-bezier(0.25, 0.8, 0.4, 1); // ポップに出てくる動き用

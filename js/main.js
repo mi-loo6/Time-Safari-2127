@@ -145,8 +145,32 @@
     document.fonts?.ready.then(() => !reducedMotion.matches && refresh());
   };
 
+  // ----------------------------------------------------------
+  // ヒーローの動物：画面に入ったら、左から順番にポップに登場
+  // （順番と遅れ時間は scss/_hero.scss の .hero__visual--shown）
+  // ----------------------------------------------------------
+  const initHeroPop = () => {
+    const visual = document.querySelector('[data-hero-pop]');
+    if (!visual) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+
+    visual.classList.add('hero__visual--pop'); // 登場前は隠す
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        visual.classList.add('hero__visual--shown');
+        observer.disconnect(); // 1回だけ
+      });
+    }, { threshold: 0.3 }); // 3割見えたらスタート
+
+    observer.observe(visual);
+  };
+
   initCountdown();
   initMarquee();
   initCards();
   initPlaystyle();
+  initHeroPop();
 })();

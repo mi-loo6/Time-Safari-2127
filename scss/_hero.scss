@@ -67,29 +67,60 @@
     position: relative;
     height: 335px;
     margin-top: 30px;
+
+    // 登場前（JSが付ける）：動物を隠しておく
+    &--pop {
+      .hero__animal {
+        opacity: 0;
+      }
+    }
+
+    // 画面に入ったら（JSが付ける）：左から順番にポップに登場
+    &--shown {
+      .hero__animal {
+        animation: hero-pop 0.7s $easing-pop both;
+      }
+
+      .hero__animal--dinosaur {
+        animation-delay: 0s;
+      }
+
+      .hero__animal--mammoth {
+        animation-delay: 0.25s;
+      }
+
+      .hero__animal--bat {
+        animation-delay: 0.5s;
+      }
+    }
   }
 
   &__animal {
     position: absolute;
     z-index: 1;
     max-width: none;
+    transform-origin: 50% 100%; // 足元を中心に弾む
 
+    // 位置は下端（波の下）を基準に指定
     &--bat {
-      top: 20px;
-      left: 54.6%;
-      width: 95px;
+      bottom: 216px;
+      left: 53.6%;
+      width: 112px;
+      transform-origin: 50% 50%; // 飛んでいるので真ん中を中心に
     }
 
+    // しっぽは画面の左にはみ出させる
     &--dinosaur {
-      top: 62px;
-      left: -10px;
-      width: 190px;
+      bottom: 33px;
+      left: -24.3%;
+      width: 310px;
     }
 
+    // 体の後ろ半分は画面の右にはみ出させる
     &--mammoth {
-      top: 117px;
-      left: 38.6%;
-      width: 235px;
+      bottom: -11px;
+      left: 35.7%;
+      width: 323px;
     }
   }
 
@@ -100,5 +131,27 @@
     width: 100%;
     height: 110px;
     fill: $color-teal;
+  }
+}
+
+// ぽんっと弾んで出てくる（小さい → 少し大きく → 元の大きさ）
+@keyframes hero-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  80% {
+    transform: scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
