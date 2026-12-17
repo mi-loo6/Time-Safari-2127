@@ -65,7 +65,7 @@
   // 恐竜・マンモス・コウモリ＋波
   &__visual {
     position: relative;
-    height: 335px;
+    height: 370px;
     margin-top: 30px;
 
     // 登場前（JSが付ける）：動物を隠しておく
@@ -104,16 +104,16 @@
     // 位置は下端（波の下）を基準に指定
     &--bat {
       bottom: 216px;
-      left: 53.6%;
+      left: 238px; // 恐竜の頭と重ならない位置
       width: 112px;
       transform-origin: 50% 50%; // 飛んでいるので真ん中を中心に
     }
 
     // しっぽは画面の左にはみ出させる
     &--dinosaur {
-      bottom: 31px;
-      left: -40.5%;
-      width: 397px;
+      bottom: 30px;
+      left: -165px; // 画面幅が変わっても見え方が同じになるよう px で指定
+      width: 440px;
     }
 
     // 体の後ろ半分は画面の右にはみ出させる

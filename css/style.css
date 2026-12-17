@@ -165,7 +165,7 @@ small {
 }
 .hero__visual {
   position: relative;
-  height: 335px;
+  height: 370px;
   margin-top: 30px;
 }
 .hero__visual--pop .hero__animal {
@@ -191,14 +191,14 @@ small {
 }
 .hero__animal--bat {
   bottom: 216px;
-  left: 53.6%;
+  left: 238px;
   width: 112px;
   transform-origin: 50% 50%;
 }
 .hero__animal--dinosaur {
-  bottom: 31px;
-  left: -40.5%;
-  width: 397px;
+  bottom: 30px;
+  left: -165px;
+  width: 440px;
 }
 .hero__animal--mammoth {
   bottom: -11px;
