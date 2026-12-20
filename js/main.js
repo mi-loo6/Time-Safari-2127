@@ -168,6 +168,116 @@
     observer.observe(visual);
   };
 
+  // ----------------------------------------------------------
+  // ファーストビュー：スクロールで図鑑のページがめくれる
+  // 右端（綴じ目）を軸に、1枚目 → 2枚目 → 3枚目 → 4枚目 の順に表示
+  // ----------------------------------------------------------
+  const initFv = () => {
+    const section = document.querySelector('[data-fv]');
+    if (!section) return;
+
+    const pages = Array.from(section.querySelectorAll('.fv__page'));
+    const buttons = Array.from(section.querySelectorAll('[data-fv-index]'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const turns = pages.length - 1; // めくる回数（4ページなら3回）
+    const HOLD = 0.8; // 1ページを見せて止まる長さ（めくる長さ＝1）
+    const unit = 1 + HOLD;
+    const total = HOLD + turns * unit; // 最初に1ページ目で止まる分＋（めくる＋止まる）×回数
+    let animated = false;
+    let ticking = false;
+
+    const clamp = (n, min = 0, max = 1) => Math.min(Math.max(n, min), max);
+    const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+
+    // セクションの中でどれだけスクロールしたか（0〜1）
+    const getProgress = () => {
+      const rect = section.getBoundingClientRect();
+      const range = rect.height - window.innerHeight;
+      return range > 0 ? clamp(-rect.top / range) : 0;
+    };
+
+    // i枚目のページがどれだけめくれたか（0〜1）
+    const getTurn = (progress, i) => {
+      const start = HOLD + i * unit; // i枚目がめくれ始める位置
+      return easeInOut(clamp((progress * total - start) / 1));
+    };
+
+    const setActive = (index) => {
+      buttons.forEach((button, i) => {
+        const isActive = i === index;
+        button.classList.toggle('fv__index-button--active', isActive);
+        button.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
+    };
+
+    const update = () => {
+      ticking = false;
+      const progress = getProgress();
+      let current = 0;
+
+      pages.forEach((page, i) => {
+        if (i === turns) return; // 最後のページはめくらない
+        const t = getTurn(progress, i);
+        const lift = Math.sin(t * Math.PI); // めくっている途中ほど大きくなる
+        // 右端を軸に回転。左下の角から持ち上がるように少し傾ける
+        page.style.transform = t > 0
+          ? `rotateY(${t * 180}deg) rotateX(${lift * -8}deg) translateZ(${lift * 20}px)`
+          : '';
+        page.style.setProperty('--shade', lift.toFixed(3));
+        page.style.visibility = t >= 1 ? 'hidden' : ''; // めくり終わったページは隠す
+        if (t >= 0.5) current = i + 1;
+      });
+
+      setActive(current);
+    };
+
+    const requestUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    // アイコンを押したら、そのページが開いている位置までスクロール
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number(button.dataset.fvIndex);
+        if (!animated) return;
+        const range = section.offsetHeight - window.innerHeight;
+        const progress = (HOLD * 0.5 + index * unit) / total; // そのページで止まっている位置の真ん中あたり
+        const y = section.getBoundingClientRect().top + window.scrollY + range * progress;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+
+    const enable = () => {
+      animated = true;
+      section.classList.add('fv--animated');
+      update();
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener('resize', requestUpdate);
+    };
+
+    const disable = () => {
+      animated = false;
+      section.classList.remove('fv--animated');
+      pages.forEach((page) => {
+        page.style.transform = '';
+        page.style.visibility = '';
+        page.style.removeProperty('--shade');
+      });
+      setActive(0);
+      window.removeEventListener('scroll', requestUpdate);
+      window.removeEventListener('resize', requestUpdate);
+    };
+
+    // 「動きを減らす」設定のときは動かさない（1ページ目だけ表示）
+    const apply = () => (reducedMotion.matches ? disable() : enable());
+    reducedMotion.addEventListener('change', apply);
+    apply();
+  };
+
+  initFv();
   initCountdown();
   initMarquee();
   initCards();

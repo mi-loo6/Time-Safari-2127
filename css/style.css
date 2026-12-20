@@ -67,6 +67,188 @@ small {
   background-color: #d52218;
 }
 
+.fv {
+  position: relative;
+  color: #fff;
+  background-color: #1d2a22;
+}
+.fv__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding-top: 80px;
+  overflow: hidden;
+}
+.fv__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+.fv__book {
+  position: relative;
+  align-self: flex-end;
+  width: min(100% - 24px, (100svh - 80px - 190px) * 704 / 1034);
+  aspect-ratio: 704/1034;
+  perspective: 2200px;
+}
+.fv__pages {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+.fv__page {
+  position: absolute;
+  inset: 0;
+  transform-origin: 100% 50%;
+  transform-style: preserve-3d;
+}
+.fv__page:nth-child(1) {
+  z-index: 4;
+}
+.fv__page:nth-child(2) {
+  z-index: 3;
+}
+.fv__page:nth-child(3) {
+  z-index: 2;
+}
+.fv__page:nth-child(4) {
+  z-index: 1;
+}
+.fv__page::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 70%);
+  opacity: var(--shade, 0);
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+.fv__page-front {
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
+}
+.fv__page-back {
+  position: absolute;
+  inset: 0 0 0 0;
+  background: linear-gradient(to right, #d9ceb4, #efe7d4 30%, #f4eddc);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+.fv__index {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 33px;
+}
+.fv__index-button {
+  position: relative;
+  display: block;
+  width: 62px;
+  height: 62px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: none;
+  opacity: 0.55;
+  transition: opacity 0.3s, transform 0.3s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+.fv__index-button::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-color: rgba(2, 177, 181, 0.6);
+  border: 2px solid transparent;
+  border-radius: 50%;
+  transition: border-color 0.3s;
+}
+.fv__index-button img {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 125%;
+  height: auto;
+  transform: translateX(-50%);
+}
+@media (hover: hover) {
+  .fv__index-button:hover {
+    opacity: 0.9;
+  }
+}
+.fv__index-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+.fv__index-button--active {
+  opacity: 1;
+  transform: scale(1.08);
+}
+.fv__index-button--active::before {
+  border-color: #fff;
+}
+.fv__scroll {
+  position: relative;
+  margin-top: 17px;
+  padding-bottom: 62px;
+  font-family: "Lexend Mega", "Zen Kaku Gothic New", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.fv__scroll::after {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  height: 55px;
+  content: "";
+  background-color: #fff;
+  transform-origin: top;
+  animation: fv-scroll-line 2s cubic-bezier(0.4, 0.2, 0.2, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fv__scroll::after {
+    animation: none;
+  }
+}
+.fv--animated {
+  height: calc(100svh + 270svh);
+}
+.fv--animated .fv__inner {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+@keyframes fv-scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
 .countdown {
   padding: 50px 20px calc(50px + 48px);
   color: #e8e8e8;

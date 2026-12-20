@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261218b">
-  <script src="js/main.js?v=20261218b" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261220b">
+  <script src="js/main.js?v=20261220b" defer></script>
 </head>
 <body>
   <!-- 共通で使うエンブレム（透かし模様） -->
@@ -30,6 +30,61 @@
   </svg>
 
   <div class="page">
+    <!-- ファーストビュー：スクロールで図鑑のページがめくれる（js/main.js の initFv） -->
+    <section class="fv" data-fv aria-label="生き物図鑑">
+      <div class="fv__inner">
+        <img class="fv__bg" src="img/fv_bg.png" alt="" width="375" height="765">
+
+        <!-- 図鑑（右綴じ。上から1枚目→4枚目の順に重ねる） -->
+        <div class="fv__book">
+          <ol class="fv__pages" data-fv-pages>
+            <li class="fv__page">
+              <img class="fv__page-front" src="img/fv_01.png" width="704" height="1034" alt="図鑑 No.1515 フクロオオツメグマ。生息年代：約6800万〜6600万年前。肩や胸部、前脚、顎の筋肉が発達し、強い咬合力を持つ。強靭な筋肉と握力で獲物を押さえ込み、長く湾曲した鋭い爪で樹木への固定や獲物の捕獲を行う。">
+              <span class="fv__page-back" aria-hidden="true"></span>
+            </li>
+            <li class="fv__page">
+              <img class="fv__page-front" src="img/fv_02.png" width="704" height="1034" alt="図鑑 No.1515 ティラコレオ。生息年代：約6800万〜6600万年前。更新世のオーストラリアに生息していた大型肉食動物。巨大な有袋類や大型爬虫類などを捕食していたと考えられている。強靭な四肢と鋭い爪を持ち、地上だけでなく木に登る能力も備えていたと推測されている。" loading="lazy">
+              <span class="fv__page-back" aria-hidden="true"></span>
+            </li>
+            <li class="fv__page">
+              <img class="fv__page-front" src="img/fv_03.png" width="704" height="1034" alt="図鑑 No.1515 ユキミノゾウ。生息年代：約6800万〜6600万年前。寒冷化したアフリカの森林地帯に生息する。冬は食料を求めて移動し、短く太い牙で樹皮を剥がし、長い鼻で食べる。暖かい季節には草や木の葉も食べる。肩から背中にかけての白い長毛が、寒さから身体を守っている。" loading="lazy">
+              <span class="fv__page-back" aria-hidden="true"></span>
+            </li>
+            <li class="fv__page">
+              <img class="fv__page-front" src="img/fv_04.png" width="704" height="1034" alt="図鑑 No.1515 ティラノサウルス。生息年代：約6800万〜6600万年前。白亜紀後期の頂点捕食者で、大型草食恐竜などを捕食していた。強力な顎と頑丈な歯、優れた嗅覚・視覚を持ち、狩りだけでなく死骸も食料としていたと考えられている。" loading="lazy">
+              <span class="fv__page-back" aria-hidden="true"></span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- 今どのページかを示すアイコン（押すとそのページへ） -->
+        <ul class="fv__index">
+          <li class="fv__index-item">
+            <button class="fv__index-button" type="button" data-fv-index="0" aria-label="フクロオオツメグマのページへ">
+              <img src="img/fv_thumb_01.png" alt="" width="289" height="193">
+            </button>
+          </li>
+          <li class="fv__index-item">
+            <button class="fv__index-button" type="button" data-fv-index="1" aria-label="ティラコレオのページへ">
+              <img src="img/fv_thumb_02.png" alt="" width="256" height="171">
+            </button>
+          </li>
+          <li class="fv__index-item">
+            <button class="fv__index-button" type="button" data-fv-index="2" aria-label="ユキミノゾウのページへ">
+              <img src="img/fv_thumb_03.png" alt="" width="256" height="171">
+            </button>
+          </li>
+          <li class="fv__index-item">
+            <button class="fv__index-button" type="button" data-fv-index="3" aria-label="ティラノサウルスのページへ">
+              <img src="img/fv_thumb_04.png" alt="" width="289" height="193">
+            </button>
+          </li>
+        </ul>
+
+        <p class="fv__scroll" aria-hidden="true">scroll</p>
+      </div>
+    </section>
+
     <!-- カウントダウン -->
     <section class="countdown" data-countdown="2027-01-11T13:00:00+09:00" aria-label="開園までのカウントダウン">
       <p class="countdown__lead">開園まであと</p>
