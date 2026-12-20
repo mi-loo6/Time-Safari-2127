@@ -92,7 +92,7 @@ small {
 .fv__book {
   position: relative;
   align-self: flex-end;
-  width: min(100% - 24px, (100svh - 80px - 190px) * 704 / 1034);
+  width: calc(100% - 25px);
   aspect-ratio: 704/1034;
   perspective: 2200px;
 }

@@ -11,8 +11,7 @@
 $page-w: 704;            // 図鑑ページ画像の横幅
 $page-h: 1034;           // 図鑑ページ画像の高さ
 $book-top: 80px;         // 画面の上から図鑑までの距離
-$book-left: 24px;        // 図鑑の左の余白（右は画面の端まで）
-$below-book: 190px;      // 図鑑の下（アイコン＋scroll）に必要な高さ
+$book-left: 25px;        // 図鑑の左の余白（右は画面の端まで）
 $scroll-length: 270svh;  // ページをめくるのにかけるスクロール量
 
 .fv {
@@ -42,11 +41,11 @@ $scroll-length: 270svh;  // ページをめくるのにかけるスクロール�
     object-position: 50% 50%;
   }
 
-  // 図鑑（右端は画面の端まで。画面が低いときは高さに合わせて小さくする）
+  // 図鑑（左に25pxの余白をあけて、右端は画面の端まで）
   &__book {
     position: relative;
     align-self: flex-end;
-    width: min(calc(100% - #{$book-left}), calc((100svh - #{$book-top} - #{$below-book}) * #{$page-w} / #{$page-h}));
+    width: calc(100% - #{$book-left});
     aspect-ratio: #{$page-w} / #{$page-h};
     perspective: 2200px;
   }
