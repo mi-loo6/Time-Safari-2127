@@ -81,6 +81,11 @@ small {
   padding-top: 80px;
   overflow: hidden;
 }
+@media (max-height: 820px) {
+  .fv__inner {
+    padding-top: 24px;
+  }
+}
 .fv__bg {
   position: absolute;
   inset: 0;
@@ -151,6 +156,11 @@ small {
   justify-content: center;
   margin-top: 33px;
 }
+@media (max-height: 820px) {
+  .fv__index {
+    margin-top: 18px;
+  }
+}
 .fv__index-button {
   position: relative;
   display: block;
@@ -206,6 +216,12 @@ small {
   font-weight: 500;
   letter-spacing: 0.08em;
 }
+@media (max-height: 820px) {
+  .fv__scroll {
+    margin-top: 10px;
+    padding-bottom: 36px;
+  }
+}
 .fv__scroll::after {
   position: absolute;
   bottom: 0;
@@ -217,18 +233,23 @@ small {
   transform-origin: top;
   animation: fv-scroll-line 2s cubic-bezier(0.4, 0.2, 0.2, 1) infinite;
 }
+@media (max-height: 820px) {
+  .fv__scroll::after {
+    height: 30px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .fv__scroll::after {
     animation: none;
   }
 }
 .fv--animated {
-  height: calc(100svh + 270svh);
+  height: calc(100svh + var(--fv-over, 0px) + 270svh);
 }
 .fv--animated .fv__inner {
   position: sticky;
-  top: 0;
-  height: 100svh;
+  top: calc(var(--fv-over, 0px) * -1);
+  height: calc(100svh + var(--fv-over, 0px));
 }
 
 @keyframes fv-scroll-line {

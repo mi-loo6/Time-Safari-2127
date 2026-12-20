@@ -13,6 +13,7 @@ $page-h: 1034;           // 図鑑ページ画像の高さ
 $book-top: 80px;         // 画面の上から図鑑までの距離
 $book-left: 25px;        // 図鑑の左の余白（右は画面の端まで）
 $scroll-length: 270svh;  // ページをめくるのにかけるスクロール量
+$short-screen: 820px;    // これより縦が短い画面では余白を詰める
 
 .fv {
   $root: &;
@@ -29,6 +30,11 @@ $scroll-length: 270svh;  // ページをめくるのにかけるスクロール�
     min-height: 100svh;
     padding-top: $book-top;
     overflow: hidden;
+
+    // 縦が短い画面（スマホ）では上の余白を詰める
+    @media (max-height: $short-screen) {
+      padding-top: 24px;
+    }
   }
 
   // 森の背景
@@ -108,6 +114,10 @@ $scroll-length: 270svh;  // ページをめくるのにかけるスクロール�
     gap: 12px;
     justify-content: center;
     margin-top: 33px;
+
+    @media (max-height: $short-screen) {
+      margin-top: 18px;
+    }
   }
 
   // 青緑の丸の上に、切り抜きの動物が少しはみ出して乗るデザイン
@@ -175,6 +185,11 @@ $scroll-length: 270svh;  // ページをめくるのにかけるスクロール�
     font-weight: 500;
     letter-spacing: 0.08em;
 
+    @media (max-height: $short-screen) {
+      margin-top: 10px;
+      padding-bottom: 36px;
+    }
+
     &::after {
       position: absolute;
       bottom: 0;
@@ -185,6 +200,10 @@ $scroll-length: 270svh;  // ページをめくるのにかけるスクロール�
       background-color: $color-white;
       transform-origin: top;
       animation: fv-scroll-line 2s $easing infinite;
+
+      @media (max-height: $short-screen) {
+        height: 30px;
+      }
     }
 
     @include reduced-motion {
@@ -197,13 +216,16 @@ $scroll-length: 270svh;  // ページをめくるのにかけるスクロール�
   // ----------------------------------------------------------
   // アニメーションあり（JSが付けるクラス）
   // ----------------------------------------------------------
+  // --fv-over：中身が画面より高い分（JSが測って入れる。入りきる画面では 0）
+  // 入りきらないスマホでは、その分だけ上にずらして固定するので
+  // 動物アイコンと scroll が必ず画面内に見える
   &--animated {
-    height: calc(100svh + #{$scroll-length});
+    height: calc(100svh + var(--fv-over, 0px) + #{$scroll-length});
 
     #{$root}__inner {
       position: sticky;
-      top: 0;
-      height: 100svh;
+      top: calc(var(--fv-over, 0px) * -1);
+      height: calc(100svh + var(--fv-over, 0px));
     }
   }
 }
