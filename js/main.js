@@ -192,9 +192,8 @@
 
     // 縦が短い画面で、上の空白〜図鑑〜アイコン〜scroll を画面内に収める
     // （図鑑の大きさ＝左25pxは変えない）
-    // ① 入りきらなければ「scroll」を隠してアイコンを小さくする（fv--tight）
-    // ② それでも入りきらない分（--fv-over）だけ、アイコンを図鑑の下の端に重ねる
-    const index = section.querySelector('.fv__index');
+    // ① 入りきらなければアイコンを小さくする（fv--tight）
+    // ② それでも入りきらない分（--fv-over）だけ、アイコンと scroll を図鑑の下の端に重ねる
     const measure = () => {
       section.classList.remove('fv--tight');
       section.style.removeProperty('--fv-over');
@@ -203,7 +202,7 @@
       const bottomOf = (el) => el.offsetTop + el.offsetHeight + 16;
       if (bottomOf(scrollLabel) <= viewport) return; // 全部入る
       section.classList.add('fv--tight');
-      over = Math.max(0, Math.ceil(bottomOf(index) - viewport));
+      over = Math.max(0, Math.ceil(bottomOf(scrollLabel) - viewport));
       if (over > 0) section.style.setProperty('--fv-over', `${over}px`);
     };
 
