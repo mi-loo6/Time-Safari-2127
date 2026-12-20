@@ -113,11 +113,7 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
     display: flex;
     gap: 12px;
     justify-content: center;
-    margin-top: 33px;
-
-    @media (max-height: $short-screen) {
-      margin-top: 18px;
-    }
+    margin-top: 40px; // 図鑑とアイコンの間
   }
 
   // 青緑の丸の上に、切り抜きの動物が少しはみ出して乗るデザイン
@@ -223,7 +219,7 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
     #{$root}__index {
       z-index: 1;
       gap: 10px;
-      margin-top: calc(14px - var(--fv-over, 0px));
+      margin-top: calc(40px - var(--fv-over, 0px));
     }
 
     #{$root}__index-button {
