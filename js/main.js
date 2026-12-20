@@ -190,20 +190,17 @@
     let ticking = false;
     let over = 0; // 中身が画面より高い分（px）。スマホなど縦が短い画面で使う
 
-    // 縦が短い画面で、上の空白〜図鑑〜アイコン〜scroll を画面内に収める
-    // （図鑑の大きさ＝左25pxは変えない）
-    // ① 入りきらなければアイコンを小さくする（fv--tight）
-    // ② それでも入りきらない分（--fv-over）だけ、アイコンと scroll を図鑑の下の端に重ねる
+    // 中身（上の空白〜図鑑〜アイコン〜scroll）が画面より高いとき、はみ出す高さを測って
+    // CSSの --fv-over に入れる（縦が短い画面では、その分だけ先にスクロールしてから固定される）
+    // ※図鑑の大きさ（左25px）とアイコンの位置は変えない
     const measure = () => {
-      section.classList.remove('fv--tight');
-      section.style.removeProperty('--fv-over');
-      over = 0;
-      const viewport = inner.offsetHeight; // 100svh の高さ
-      const bottomOf = (el) => el.offsetTop + el.offsetHeight + 16;
-      if (bottomOf(scrollLabel) <= viewport) return; // 全部入る
-      section.classList.add('fv--tight');
-      over = Math.max(0, Math.ceil(bottomOf(scrollLabel) - viewport));
-      if (over > 0) section.style.setProperty('--fv-over', `${over}px`);
+      const viewport = inner.offsetHeight - over; // 100svh の高さ
+      const content = scrollLabel.offsetTop + scrollLabel.offsetHeight + 16;
+      const next = Math.max(0, Math.ceil(content - viewport));
+      if (next !== over) {
+        over = next;
+        section.style.setProperty('--fv-over', `${over}px`);
+      }
     };
 
     const clamp = (n, min = 0, max = 1) => Math.min(Math.max(n, min), max);
@@ -213,7 +210,7 @@
     const getProgress = () => {
       const rect = section.getBoundingClientRect();
       const range = rect.height - inner.offsetHeight; // 固定されている間のスクロール量
-      return range > 0 ? clamp(-rect.top / range) : 0;
+      return range > 0 ? clamp((-rect.top - over) / range) : 0;
     };
 
     // i枚目のページがどれだけめくれたか（0〜1）
@@ -269,7 +266,7 @@
         if (!animated) return;
         const range = section.offsetHeight - inner.offsetHeight;
         const progress = (HOLD * 0.5 + index * unit) / total; // そのページで止まっている位置の真ん中あたり
-        const y = section.getBoundingClientRect().top + window.scrollY + range * progress;
+        const y = section.getBoundingClientRect().top + window.scrollY + over + range * progress;
         window.scrollTo({ top: y, behavior: 'smooth' });
       });
     });
@@ -294,7 +291,6 @@
       });
       setActive(0);
       over = 0;
-      section.classList.remove('fv--tight');
       section.style.removeProperty('--fv-over');
       window.removeEventListener('scroll', requestUpdate);
       window.removeEventListener('resize', onResize);

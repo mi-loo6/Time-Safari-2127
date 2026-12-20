@@ -113,7 +113,7 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
     display: flex;
     gap: 12px;
     justify-content: center;
-    margin-top: 40px; // 図鑑とアイコンの間
+    margin-top: 30px; // 図鑑とアイコンの間
   }
 
   // 青緑の丸の上に、切り抜きの動物が少しはみ出して乗るデザイン
@@ -213,33 +213,15 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
   // アニメーションあり（JSが付けるクラス）
   // ----------------------------------------------------------
   // 上の空白〜図鑑〜アイコン〜scroll をまるごと画面に固定する
-  // 縦が短い画面（JSが付ける）：アイコンを小さくし、
-  // それでも入りきらない分（--fv-over）だけアイコンと scroll を図鑑の下の端に重ねる
-  &--tight {
-    #{$root}__index {
-      z-index: 1;
-      gap: 10px;
-      margin-top: calc(40px - var(--fv-over, 0px));
-    }
-
-    #{$root}__index-button {
-      width: 52px;
-      height: 52px;
-    }
-
-    #{$root}__scroll {
-      margin-top: 6px;
-      text-shadow: 0 0 6px rgba(0, 0, 0, 0.6); // 図鑑（白っぽい紙）に重なっても読めるように
-    }
-  }
-
+  // --fv-over：中身が画面より高い分（JSが測って入れる。入りきる画面では 0）
+  // 縦が短い画面では、その分だけ上にずらして固定する（アイコンと scroll を必ず見せる）
   &--animated {
-    height: calc(100svh + #{$scroll-length});
+    height: calc(100svh + var(--fv-over, 0px) + #{$scroll-length});
 
     #{$root}__inner {
       position: sticky;
-      top: 0;
-      height: 100svh;
+      top: calc(var(--fv-over, 0px) * -1);
+      height: calc(100svh + var(--fv-over, 0px));
     }
   }
 }
