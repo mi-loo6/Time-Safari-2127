@@ -47,13 +47,11 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
     object-position: 50% 50%;
   }
 
-  // 図鑑（左に25pxの余白をあけて、右端は画面の端まで。縦が短い画面では少し小さくなる）
+  // 図鑑（どの機種でも左に25pxの余白をあけて、右端は画面の端まで）
   &__book {
     position: relative;
     align-self: flex-end;
-    // --fv-over：中身が画面より高い分（JSが測って入れる。入りきる画面では 0）
-    // 縦が短いスマホでは、その分だけ図鑑を小さくして全部を画面内に収める
-    width: calc(100% - #{$book-left} - var(--fv-over, 0px) * #{$page-w} / #{$page-h});
+    width: calc(100% - #{$book-left});
     aspect-ratio: #{$page-w} / #{$page-h};
     perspective: 2200px;
   }
@@ -219,6 +217,25 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
   // アニメーションあり（JSが付けるクラス）
   // ----------------------------------------------------------
   // 上の空白〜図鑑〜アイコン〜scroll をまるごと画面に固定する
+  // 縦が短い画面（JSが付ける）：scroll を隠してアイコンを小さくし、
+  // それでも入りきらない分（--fv-over）だけアイコンを図鑑の下の端に重ねる
+  &--tight {
+    #{$root}__index {
+      z-index: 1;
+      gap: 10px;
+      margin-top: calc(14px - var(--fv-over, 0px));
+    }
+
+    #{$root}__index-button {
+      width: 52px;
+      height: 52px;
+    }
+
+    #{$root}__scroll {
+      display: none;
+    }
+  }
+
   &--animated {
     height: calc(100svh + #{$scroll-length});
 

@@ -190,16 +190,21 @@
     let ticking = false;
     let over = 0; // 中身が画面より高い分（px）。スマホなど縦が短い画面で使う
 
-    // 中身（上の空白〜図鑑〜scroll）が画面に入りきらないとき、はみ出す高さを測って
-    // CSSの --fv-over に入れる（その分だけ図鑑を小さくして、全部を画面内に固定する）
+    // 縦が短い画面で、上の空白〜図鑑〜アイコン〜scroll を画面内に収める
+    // （図鑑の大きさ＝左25pxは変えない）
+    // ① 入りきらなければ「scroll」を隠してアイコンを小さくする（fv--tight）
+    // ② それでも入りきらない分（--fv-over）だけ、アイコンを図鑑の下の端に重ねる
+    const index = section.querySelector('.fv__index');
     const measure = () => {
+      section.classList.remove('fv--tight');
+      section.style.removeProperty('--fv-over');
+      over = 0;
       const viewport = inner.offsetHeight; // 100svh の高さ
-      const content = scrollLabel.offsetTop + scrollLabel.offsetHeight + 16 + over; // 図鑑を縮める前の高さ
-      const next = Math.max(0, Math.ceil(content - viewport));
-      if (next !== over) {
-        over = next;
-        section.style.setProperty('--fv-over', `${over}px`);
-      }
+      const bottomOf = (el) => el.offsetTop + el.offsetHeight + 16;
+      if (bottomOf(scrollLabel) <= viewport) return; // 全部入る
+      section.classList.add('fv--tight');
+      over = Math.max(0, Math.ceil(bottomOf(index) - viewport));
+      if (over > 0) section.style.setProperty('--fv-over', `${over}px`);
     };
 
     const clamp = (n, min = 0, max = 1) => Math.min(Math.max(n, min), max);
@@ -290,6 +295,7 @@
       });
       setActive(0);
       over = 0;
+      section.classList.remove('fv--tight');
       section.style.removeProperty('--fv-over');
       window.removeEventListener('scroll', requestUpdate);
       window.removeEventListener('resize', onResize);
