@@ -97,7 +97,7 @@ small {
 .fv__book {
   position: relative;
   align-self: flex-end;
-  width: calc(100% - 25px);
+  width: calc(100% - 25px - var(--fv-over, 0px) * 704 / 1034);
   aspect-ratio: 704/1034;
   perspective: 2200px;
 }
@@ -244,12 +244,12 @@ small {
   }
 }
 .fv--animated {
-  height: calc(100svh + var(--fv-over, 0px) + 270svh);
+  height: calc(100svh + 270svh);
 }
 .fv--animated .fv__inner {
   position: sticky;
-  top: calc(var(--fv-over, 0px) * -1);
-  height: calc(100svh + var(--fv-over, 0px));
+  top: 0;
+  height: 100svh;
 }
 
 @keyframes fv-scroll-line {

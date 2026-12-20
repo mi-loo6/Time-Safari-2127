@@ -190,11 +190,11 @@
     let ticking = false;
     let over = 0; // 中身が画面より高い分（px）。スマホなど縦が短い画面で使う
 
-    // 中身（図鑑〜scroll）が画面に入りきらないとき、はみ出す高さを測って
-    // CSSの --fv-over に入れる（その分だけ先にスクロールしてから固定される）
+    // 中身（上の空白〜図鑑〜scroll）が画面に入りきらないとき、はみ出す高さを測って
+    // CSSの --fv-over に入れる（その分だけ図鑑を小さくして、全部を画面内に固定する）
     const measure = () => {
-      const viewport = inner.offsetHeight - over; // 100svh の高さ
-      const content = scrollLabel.offsetTop + scrollLabel.offsetHeight + 16;
+      const viewport = inner.offsetHeight; // 100svh の高さ
+      const content = scrollLabel.offsetTop + scrollLabel.offsetHeight + 16 + over; // 図鑑を縮める前の高さ
       const next = Math.max(0, Math.ceil(content - viewport));
       if (next !== over) {
         over = next;
@@ -209,7 +209,7 @@
     const getProgress = () => {
       const rect = section.getBoundingClientRect();
       const range = rect.height - inner.offsetHeight; // 固定されている間のスクロール量
-      return range > 0 ? clamp((-rect.top - over) / range) : 0;
+      return range > 0 ? clamp(-rect.top / range) : 0;
     };
 
     // i枚目のページがどれだけめくれたか（0〜1）
@@ -265,7 +265,7 @@
         if (!animated) return;
         const range = section.offsetHeight - inner.offsetHeight;
         const progress = (HOLD * 0.5 + index * unit) / total; // そのページで止まっている位置の真ん中あたり
-        const y = section.getBoundingClientRect().top + window.scrollY + over + range * progress;
+        const y = section.getBoundingClientRect().top + window.scrollY + range * progress;
         window.scrollTo({ top: y, behavior: 'smooth' });
       });
     });

@@ -47,11 +47,13 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
     object-position: 50% 50%;
   }
 
-  // 図鑑（左に25pxの余白をあけて、右端は画面の端まで）
+  // 図鑑（左に25pxの余白をあけて、右端は画面の端まで。縦が短い画面では少し小さくなる）
   &__book {
     position: relative;
     align-self: flex-end;
-    width: calc(100% - #{$book-left});
+    // --fv-over：中身が画面より高い分（JSが測って入れる。入りきる画面では 0）
+    // 縦が短いスマホでは、その分だけ図鑑を小さくして全部を画面内に収める
+    width: calc(100% - #{$book-left} - var(--fv-over, 0px) * #{$page-w} / #{$page-h});
     aspect-ratio: #{$page-w} / #{$page-h};
     perspective: 2200px;
   }
@@ -216,16 +218,14 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
   // ----------------------------------------------------------
   // アニメーションあり（JSが付けるクラス）
   // ----------------------------------------------------------
-  // --fv-over：中身が画面より高い分（JSが測って入れる。入りきる画面では 0）
-  // 入りきらないスマホでは、その分だけ上にずらして固定するので
-  // 動物アイコンと scroll が必ず画面内に見える
+  // 上の空白〜図鑑〜アイコン〜scroll をまるごと画面に固定する
   &--animated {
-    height: calc(100svh + var(--fv-over, 0px) + #{$scroll-length});
+    height: calc(100svh + #{$scroll-length});
 
     #{$root}__inner {
       position: sticky;
-      top: calc(var(--fv-over, 0px) * -1);
-      height: calc(100svh + var(--fv-over, 0px));
+      top: 0;
+      height: 100svh;
     }
   }
 }
