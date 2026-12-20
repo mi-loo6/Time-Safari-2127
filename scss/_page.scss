@@ -10,4 +10,10 @@
   overflow: hidden;
   overflow: clip; // プレイスタイルの sticky を効かせるため clip（古いブラウザは hidden）
   background-color: $color-red;
+
+  // 画面に固定したカウントダウン（z-index: 0）より上に、本文を重ねる
+  > main {
+    position: relative;
+    z-index: 1;
+  }
 }

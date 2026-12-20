@@ -4,6 +4,10 @@
 @use "variables" as *;
 
 .countdown {
+  // 画面の上に固定して、下から来るヒーロー（赤）がかぶさるようにする
+  position: sticky;
+  top: 0;
+  z-index: 0;
   // 下の .hero が角丸で重なる分、下に余白を足す
   padding: 50px 20px calc(#{$radius-section} + 48px);
   color: #e8e8e8;
