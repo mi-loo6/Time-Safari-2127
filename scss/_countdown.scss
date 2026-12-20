@@ -3,16 +3,16 @@
 // ==========================================================
 @use "variables" as *;
 
-// ざらっとしたノイズ背景
-$noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
-
 .countdown {
   // 下の .hero が角丸で重なる分、下に余白を足す
   padding: 50px 20px calc(#{$radius-section} + 48px);
   color: #e8e8e8;
   text-align: center;
-  background-color: $color-dark;
-  background-image: $noise;
+  // ファーストビューの森の画像に、黒を80%重ねる
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+    url("../img/fv_bg.png") center bottom / cover no-repeat,
+    $color-dark;
 
   &__lead {
     font-size: 13px;
