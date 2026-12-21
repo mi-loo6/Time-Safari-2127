@@ -21,13 +21,12 @@ $visual-h: 340;
 
 .hero {
   position: relative;
-  z-index: 1;
+  z-index: 3; // プレイスタイルの森の背景より手前（動物の足を森に重ねる）
   margin-top: -$radius-section; // カウントダウンの上に角丸で重ねる
   padding-top: 60px;
   overflow: hidden;
   color: $color-white;
   text-align: center;
-  background-color: $color-red;
   border-radius: $radius-section $radius-section 0 0;
 
   &__logo {
@@ -83,6 +82,18 @@ $visual-h: 340;
     position: relative;
     aspect-ratio: #{$visual-w} / #{$visual-h}; // 画面幅に合わせて高さも伸び縮み
     margin-top: 30px;
+
+    // ヒーローの赤い背景。波の部分だけ塗らずに、後ろの森（.playstyle__bg）を見せる
+    &::before {
+      position: absolute;
+      right: 0;
+      bottom: calc(#{vy(110)} - 1px); // 波との継ぎ目の隙間対策で1px重ねる
+      left: 0;
+      z-index: -2; // エンブレム（-1）より後ろ
+      height: 3000px;
+      content: "";
+      background-color: $color-red;
+    }
 
     // 登場前（JSが付ける）：動物を隠しておく
     &--pop {
@@ -140,13 +151,14 @@ $visual-h: 340;
     }
   }
 
+  // 波の上側（赤）。下側は透明で、森が見える
   &__wave {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
     height: vy(110);
-    fill: $color-teal;
+    fill: $color-red;
   }
 }
 

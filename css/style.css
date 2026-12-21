@@ -360,13 +360,12 @@ small {
 
 .hero {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   margin-top: -50px;
   padding-top: 60px;
   overflow: hidden;
   color: #fff;
   text-align: center;
-  background-color: #d52218;
   border-radius: 50px 50px 0 0;
 }
 .hero__logo {
@@ -415,6 +414,16 @@ small {
   aspect-ratio: 375/340;
   margin-top: 30px;
 }
+.hero__visual::before {
+  position: absolute;
+  right: 0;
+  bottom: calc(32.3529411765% - 1px);
+  left: 0;
+  z-index: -2;
+  height: 3000px;
+  content: "";
+  background-color: #d52218;
+}
 .hero__visual--pop .hero__animal {
   opacity: 0;
 }
@@ -458,7 +467,7 @@ small {
   left: 0;
   width: 100%;
   height: 32.3529411765%;
-  fill: #02b1b5;
+  fill: #d52218;
 }
 
 @keyframes hero-pop {
@@ -483,10 +492,6 @@ small {
   z-index: 2;
   margin-top: -1px;
   padding: 55px 0 calc(50px + 40px);
-  overflow: hidden;
-  overflow: clip;
-  background-color: #02b1b5;
-  border-radius: 0 0 50px 50px;
 }
 .playstyle__title {
   position: absolute;
@@ -495,6 +500,25 @@ small {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+.playstyle__bg {
+  position: absolute;
+  inset: 0;
+  margin-top: -29.3333333333%;
+  overflow: hidden;
+  overflow: clip;
+  background-color: #1d2a22;
+  border-radius: 0 0 50px 50px;
+}
+.playstyle__bg-image {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  object-fit: cover;
+}
+.playstyle__inner {
+  position: relative;
 }
 .playstyle__printer {
   position: relative;
