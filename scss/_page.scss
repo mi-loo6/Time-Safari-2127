@@ -13,7 +13,10 @@
   background-color: $color-red;
 
   @include pc {
+    position: relative;
+    z-index: 1; // 左右の赤い背景より手前にして、影を見せる
     max-width: $pc-column-width;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.3); // 左右の赤と重なっても境目がわかるように
   }
 
   // 画面に固定したカウントダウン（z-index: 0）より上に、本文を重ねる

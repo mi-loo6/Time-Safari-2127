@@ -73,7 +73,10 @@ small {
 }
 @media (min-width: 1000px) {
   .page {
+    position: relative;
+    z-index: 1;
     max-width: 380px;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.3);
   }
 }
 .page > main {
