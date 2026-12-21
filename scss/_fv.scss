@@ -114,6 +114,11 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
     gap: 12px;
     justify-content: center;
     margin-top: 30px; // 図鑑とアイコンの間
+    margin-bottom: 98px; // アイコンの下の空白（以前「scroll」があった分）
+
+    @media (max-height: $short-screen) {
+      margin-bottom: 65px;
+    }
   }
 
   // 青緑の丸の上に、切り抜きの動物が少しはみ出して乗るデザイン
@@ -171,50 +176,11 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
     }
   }
 
-  // 「scroll」＋下に伸びる線
-  &__scroll {
-    position: relative;
-    margin-top: 17px;
-    padding-bottom: 62px;
-    font-family: $font-en;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-
-    @media (max-height: $short-screen) {
-      margin-top: 10px;
-      padding-bottom: 36px;
-    }
-
-    &::after {
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 1px;
-      height: 55px;
-      content: "";
-      background-color: $color-white;
-      transform-origin: top;
-      animation: fv-scroll-line 2s $easing infinite;
-
-      @media (max-height: $short-screen) {
-        height: 30px;
-      }
-    }
-
-    @include reduced-motion {
-      &::after {
-        animation: none;
-      }
-    }
-  }
-
   // ----------------------------------------------------------
   // アニメーションあり（JSが付けるクラス）
   // ----------------------------------------------------------
-  // 上の空白〜図鑑〜アイコン〜scroll をまるごと画面に固定する
-  // 上の空白〜図鑑〜アイコン〜scroll をまるごと画面に固定する
-  // （縦が短い画面では、画面に入りきらない下の部分＝scroll が切れる）
+  // 上の空白〜図鑑〜アイコン〜下の空白 をまるごと画面に固定する
+  // （縦が短い画面では、画面に入りきらない下の部分が切れる）
   &--animated {
     height: calc(100svh + #{$scroll-length});
 
@@ -223,28 +189,5 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
       top: 0;
       height: 100svh;
     }
-  }
-}
-
-// scroll の線が上から下へ伸びて消える
-@keyframes fv-scroll-line {
-  0% {
-    transform: scaleY(0);
-    transform-origin: top;
-  }
-
-  50% {
-    transform: scaleY(1);
-    transform-origin: top;
-  }
-
-  51% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-
-  100% {
-    transform: scaleY(0);
-    transform-origin: bottom;
   }
 }
