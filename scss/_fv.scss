@@ -16,14 +16,20 @@ $book-left: 25px;        // 図鑑の左の余白（右は画面の端まで）
 $scroll-length: 270svh;  // ページをめくるのにかけるスクロール量
 $short-screen: 820px;    // これより縦が短い画面では余白を詰める
 
-// PC（ページが最大幅の500pxで表示される画面）用
-$pc: 500px;
+// ページが最大幅で表示される画面（タブレット・PC）用
+$wide: $page-max-width;
 $book-top-min: 24px;     // 図鑑の上の余白をここまで詰める
 $index-gap: 30px;        // 図鑑とアイコンの間
 $index-size: 62px;       // アイコンの大きさ
 $index-bottom: 20px;     // アイコンの下に最低限あける余白
 $index-area: $index-gap + $index-size + $index-bottom;
-$book-h-pc: math.div((500px - $book-left) * $page-h, $page-w); // 縮めていないときの図鑑の高さ
+
+// 図鑑を縮めていないときに、上の余白・図鑑・アイコンがぴったり入るように上の余白を決める
+@function book-top($width) {
+  $book-h: math.div(($width - $book-left) * $page-h, $page-w);
+
+  @return clamp(#{$book-top-min}, calc(100svh - #{$book-h + $index-area}), #{$book-top});
+}
 
 .fv {
   $root: &;
@@ -47,8 +53,12 @@ $book-h-pc: math.div((500px - $book-left) * $page-h, $page-w); // 縮めてい�
     }
 
     // PCでは、アイコンまで画面に入るように上の余白を自動で調整する
-    @media (min-width: $pc) {
-      padding-top: clamp(#{$book-top-min}, calc(100svh - #{$book-h-pc + $index-area}), #{$book-top});
+    @media (min-width: $wide) {
+      padding-top: book-top($page-max-width);
+    }
+
+    @include pc {
+      padding-top: book-top($pc-column-width);
     }
   }
 
@@ -71,7 +81,7 @@ $book-h-pc: math.div((500px - $book-left) * $page-h, $page-w); // 縮めてい�
     perspective: 2200px;
 
     // PCで上の余白を詰めても入りきらないときだけ、画面の高さに合わせて図鑑を縮める
-    @media (min-width: $pc) {
+    @media (min-width: $wide) {
       flex-shrink: 0;
       width: min(
         calc(100% - #{$book-left}),
@@ -144,8 +154,12 @@ $book-h-pc: math.div((500px - $book-left) * $page-h, $page-w); // 縮めてい�
       margin-bottom: 65px;
     }
 
-    @media (min-width: $pc) {
+    @media (min-width: $wide) {
       margin-bottom: $index-bottom;
+    }
+
+    @include pc {
+      gap: 24px;
     }
   }
 

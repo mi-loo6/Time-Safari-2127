@@ -49,6 +49,27 @@
     }
   }
 
+  // 白く塗りつぶしたタイプ（PCの左側で使う）
+  &--filled {
+    color: $color-red;
+    background-color: $color-white;
+
+    #{$root}__icon {
+      color: $color-white;
+      background-color: $color-red;
+    }
+
+    @include hover {
+      color: $color-white;
+      background-color: $color-red;
+
+      #{$root}__icon {
+        color: $color-red;
+        background-color: $color-white;
+      }
+    }
+  }
+
   &:focus-visible {
     outline: 2px solid $color-white;
     outline-offset: 3px;

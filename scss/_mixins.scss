@@ -2,12 +2,21 @@
 // ミックスイン
 // ==========================================================
 
+@use "variables" as *;
+
 // ホバーできる端末（PC）だけにホバー効果を付ける
 @mixin hover {
   @media (hover: hover) {
     &:hover {
       @content;
     }
+  }
+}
+
+// PC用レイアウト（左：ロゴとリンク／中央：ページ／右：背景だけ）
+@mixin pc {
+  @media (min-width: $bp-pc) {
+    @content;
   }
 }
 

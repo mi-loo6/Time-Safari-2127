@@ -1,0 +1,67 @@
+// ==========================================================
+// side（PCで見たときの左右の赤い背景）
+// 左：ロゴと公式リンク／右：エンブレムだけ
+// スクロールしても動かない。スマホ・タブレットでは表示しない
+// ==========================================================
+@use "variables" as *;
+@use "mixins" as *;
+
+.side {
+  display: none;
+
+  @include pc {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: $color-white;
+    background-color: $color-red;
+  }
+
+  // 画面の端から、中央のページの端まで
+  &--left {
+    right: calc(50% + #{$pc-column-width * 0.5});
+    left: 0;
+  }
+
+  &--right {
+    right: 0;
+    left: calc(50% + #{$pc-column-width * 0.5});
+  }
+
+  // 背景のエンブレム（top / left は円の中心の位置）
+  &__emblem {
+    position: absolute;
+    width: 63vw;
+    max-width: none;
+    pointer-events: none;
+    transform: translate(-$emblem-center, -50%);
+  }
+
+  &--left &__emblem {
+    top: 66%;
+    left: 55%;
+  }
+
+  &--right &__emblem {
+    top: 26%;
+    left: 49%;
+  }
+
+  &__logo {
+    position: relative;
+    width: 260px;
+  }
+
+  &__links {
+    position: relative;
+    display: grid;
+    gap: 15px;
+    width: 278px;
+    margin-top: 47px;
+  }
+}

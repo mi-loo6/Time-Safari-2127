@@ -2,6 +2,7 @@
 // ベース（リセット・共通スタイル）
 // ==========================================================
 @use "variables" as *;
+@use "mixins" as *;
 
 *,
 *::before,
@@ -22,6 +23,10 @@ body {
   color: $color-text;
   background-color: $color-dark;
   -webkit-font-smoothing: antialiased;
+
+  @include pc {
+    background-color: $color-red;
+  }
 }
 
 h1,

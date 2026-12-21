@@ -49,9 +49,9 @@ $visual-h: 340;
     z-index: -1;
     width: 420px;
     max-width: none;
-    color: rgba(0, 0, 0, 0.06);
+    color: $color-emblem;
     pointer-events: none;
-    transform: translate(-50%, -50%);
+    transform: translate(-$emblem-center, -50%);
   }
 
   &__catch {

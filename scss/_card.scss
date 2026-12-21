@@ -64,7 +64,7 @@
     left: 50%;
     width: 180px;
     max-width: none;
-    transform: translate(-50%, -50%);
+    transform: translate(-$emblem-center, -50%);
   }
 
   &__text {
