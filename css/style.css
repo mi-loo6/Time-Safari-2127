@@ -612,7 +612,27 @@ small {
   gap: 25px;
   margin-top: 50px;
 }
-.quiz__row:hover .quiz__track, .quiz__row:focus-within .quiz__track {
+.quiz__row {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (hover: hover) {
+  .quiz__row:hover .quiz__track {
+    animation-play-state: paused;
+  }
+}
+.quiz__row:focus-within .quiz__track {
+  animation-play-state: paused;
+}
+.quiz__row--dragging {
+  cursor: grabbing;
+}
+.quiz__row--dragging .card {
+  cursor: grabbing;
+}
+.quiz__row--dragging .quiz__track {
   animation-play-state: paused;
 }
 .quiz__row--reverse .quiz__track {
@@ -631,6 +651,7 @@ small {
 @media (prefers-reduced-motion: reduce) {
   .quiz__row {
     overflow-x: auto;
+    touch-action: auto;
   }
   .quiz__track {
     animation: none;

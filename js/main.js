@@ -51,6 +51,114 @@
   };
 
   // ----------------------------------------------------------
+  // カードの列を、指やマウスのドラッグ・横スクロールでも動かせるようにする
+  // （自動で流れるCSSアニメーションの再生位置をずらすので、途切れずにループする）
+  // ----------------------------------------------------------
+  const initMarqueeDrag = () => {
+    const DRAG_START = 6; // これ以上（px）動いたらドラッグ、それ未満はタップとして扱う
+    const FRICTION = 0.95; // 指を離したあとの滑り（1に近いほど長く滑る）
+
+    document.querySelectorAll('[data-marquee]').forEach((track) => {
+      const row = track.parentElement;
+      let pointerId = null;
+      let startX = 0;
+      let lastX = 0;
+      let lastTime = 0;
+      let velocity = 0; // 1ミリ秒あたりに動いたpx
+      let dragging = false;
+      let ignoreClick = false; // ドラッグの直後に、カードが裏返らないようにする
+      let glideId = null;
+
+      // 列を dx（px）だけ横に動かす
+      const move = (dx) => {
+        const animation = track.getAnimations()[0];
+        if (!animation) {
+          row.scrollLeft -= dx; // 「動きを減らす」設定のときは普通の横スクロール
+          return;
+        }
+        const { duration, direction } = animation.effect.getComputedTiming();
+        const sign = direction === 'reverse' ? 1 : -1;
+        const loopWidth = track.offsetWidth / 2; // 複製した分を除いた1周の長さ
+        const time = animation.currentTime + (sign * dx * duration) / loopWidth;
+        animation.currentTime = (((time % duration) + duration) % duration) + duration; // マイナスにならないようにする
+      };
+
+      const stopGlide = () => {
+        cancelAnimationFrame(glideId);
+        row.classList.remove('quiz__row--dragging');
+      };
+
+      // 指を離したあと、少し滑ってから自動の流れに戻る
+      const glide = (prev) => {
+        glideId = requestAnimationFrame((now) => {
+          const dt = Math.max(now - prev, 0);
+          move(velocity * dt);
+          velocity *= FRICTION ** (dt / 16);
+          if (Math.abs(velocity) < 0.02) stopGlide();
+          else glide(now);
+        });
+      };
+
+      row.addEventListener('pointerdown', (e) => {
+        if (pointerId !== null || e.button !== 0) return;
+        stopGlide();
+        pointerId = e.pointerId;
+        startX = e.clientX;
+        lastX = e.clientX;
+        lastTime = performance.now();
+        velocity = 0;
+        dragging = false;
+        ignoreClick = false;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== pointerId) return;
+        if (!dragging) {
+          if (Math.abs(e.clientX - startX) < DRAG_START) return;
+          dragging = true;
+          lastX = e.clientX;
+          row.classList.add('quiz__row--dragging');
+          if (row.contains(document.activeElement)) document.activeElement.blur(); // フォーカスが残ると止まったままになるため
+        }
+        const now = performance.now();
+        const dx = e.clientX - lastX;
+        move(dx);
+        velocity = velocity * 0.4 + (dx / Math.max(now - lastTime, 1)) * 0.6;
+        lastX = e.clientX;
+        lastTime = now;
+      });
+
+      const end = (e) => {
+        if (e.pointerId !== pointerId) return;
+        pointerId = null;
+        if (!dragging) return;
+        dragging = false;
+        ignoreClick = true;
+        setTimeout(() => { ignoreClick = false; }, 0);
+        const now = performance.now();
+        if (now - lastTime > 80) velocity = 0; // 止めてから離したときは滑らせない
+        glide(now);
+      };
+      window.addEventListener('pointerup', end);
+      window.addEventListener('pointercancel', end);
+
+      row.addEventListener('click', (e) => {
+        if (!ignoreClick) return;
+        e.preventDefault();
+        e.stopPropagation();
+      }, true);
+
+      // トラックパッドの2本指の横スクロール（縦スクロールはそのままページを動かす）
+      row.addEventListener('wheel', (e) => {
+        if (!track.getAnimations().length || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        stopGlide();
+        move(-e.deltaX);
+      }, { passive: false });
+    });
+  };
+
+  // ----------------------------------------------------------
   // カードをタップで裏返す
   // ----------------------------------------------------------
   const initCards = () => {
@@ -281,6 +389,7 @@
   initFv();
   initCountdown();
   initMarquee();
+  initMarqueeDrag();
   initCards();
   initPlaystyle();
   initHeroPop();
