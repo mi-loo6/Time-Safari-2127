@@ -5,6 +5,7 @@
 //   図鑑のページが右綴じの本のように1枚ずつめくれる（.fv--animated）
 // ・JSが動かない／「動きを減らす」設定の端末：1ページ目だけを表示
 // ==========================================================
+@use "sass:math";
 @use "variables" as *;
 @use "mixins" as *;
 
@@ -14,6 +15,15 @@ $book-top: 80px;         // 画面の上から図鑑までの距離
 $book-left: 25px;        // 図鑑の左の余白（右は画面の端まで）
 $scroll-length: 270svh;  // ページをめくるのにかけるスクロール量
 $short-screen: 820px;    // これより縦が短い画面では余白を詰める
+
+// PC（ページが最大幅の500pxで表示される画面）用
+$pc: 500px;
+$book-top-min: 24px;     // 図鑑の上の余白をここまで詰める
+$index-gap: 30px;        // 図鑑とアイコンの間
+$index-size: 62px;       // アイコンの大きさ
+$index-bottom: 20px;     // アイコンの下に最低限あける余白
+$index-area: $index-gap + $index-size + $index-bottom;
+$book-h-pc: math.div((500px - $book-left) * $page-h, $page-w); // 縮めていないときの図鑑の高さ
 
 .fv {
   $root: &;
@@ -33,7 +43,12 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
 
     // 縦が短い画面（スマホ）では上の余白を詰める
     @media (max-height: $short-screen) {
-      padding-top: 24px;
+      padding-top: $book-top-min;
+    }
+
+    // PCでは、アイコンまで画面に入るように上の余白を自動で調整する
+    @media (min-width: $pc) {
+      padding-top: clamp(#{$book-top-min}, calc(100svh - #{$book-h-pc + $index-area}), #{$book-top});
     }
   }
 
@@ -54,6 +69,15 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
     width: calc(100% - #{$book-left});
     aspect-ratio: #{$page-w} / #{$page-h};
     perspective: 2200px;
+
+    // PCで上の余白を詰めても入りきらないときだけ、画面の高さに合わせて図鑑を縮める
+    @media (min-width: $pc) {
+      flex-shrink: 0;
+      width: min(
+        calc(100% - #{$book-left}),
+        calc((100svh - #{$book-top-min + $index-area}) * #{$page-w} / #{$page-h})
+      );
+    }
   }
 
   &__pages {
@@ -113,11 +137,15 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
     display: flex;
     gap: 12px;
     justify-content: center;
-    margin-top: 30px; // 図鑑とアイコンの間
+    margin-top: $index-gap; // 図鑑とアイコンの間
     margin-bottom: 98px; // アイコンの下の空白（以前「scroll」があった分）
 
     @media (max-height: $short-screen) {
       margin-bottom: 65px;
+    }
+
+    @media (min-width: $pc) {
+      margin-bottom: $index-bottom;
     }
   }
 
@@ -125,8 +153,8 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
   &__index-button {
     position: relative;
     display: block;
-    width: 62px;
-    height: 62px;
+    width: $index-size;
+    height: $index-size;
     padding: 0;
     cursor: pointer;
     background: none;
