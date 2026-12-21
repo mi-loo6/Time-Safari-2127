@@ -243,12 +243,12 @@ small {
   }
 }
 .fv--animated {
-  height: calc(100svh + var(--fv-over, 0px) + 270svh);
+  height: calc(100svh + 270svh);
 }
 .fv--animated .fv__inner {
   position: sticky;
-  top: calc(var(--fv-over, 0px) * -1);
-  height: calc(100svh + var(--fv-over, 0px));
+  top: 0;
+  height: 100svh;
 }
 
 @keyframes fv-scroll-line {

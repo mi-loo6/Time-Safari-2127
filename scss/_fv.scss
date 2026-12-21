@@ -213,15 +213,15 @@ $short-screen: 820px;    // これより縦が短い画面では余白を詰め�
   // アニメーションあり（JSが付けるクラス）
   // ----------------------------------------------------------
   // 上の空白〜図鑑〜アイコン〜scroll をまるごと画面に固定する
-  // --fv-over：中身が画面より高い分（JSが測って入れる。入りきる画面では 0）
-  // 縦が短い画面では、その分だけ上にずらして固定する（アイコンと scroll を必ず見せる）
+  // 上の空白〜図鑑〜アイコン〜scroll をまるごと画面に固定する
+  // （縦が短い画面では、画面に入りきらない下の部分＝scroll が切れる）
   &--animated {
-    height: calc(100svh + var(--fv-over, 0px) + #{$scroll-length});
+    height: calc(100svh + #{$scroll-length});
 
     #{$root}__inner {
       position: sticky;
-      top: calc(var(--fv-over, 0px) * -1);
-      height: calc(100svh + var(--fv-over, 0px));
+      top: 0;
+      height: 100svh;
     }
   }
 }
