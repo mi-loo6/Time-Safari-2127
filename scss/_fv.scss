@@ -25,10 +25,11 @@ $index-bottom: 20px;     // アイコンの下に最低限あける余白
 $index-area: $index-gap + $index-size + $index-bottom;
 
 // 図鑑を縮めていないときに、上の余白・図鑑・アイコンがぴったり入るように上の余白を決める
+// （$width はページの幅。PCでは画面の幅で変わるので、CSSの式のまま計算する）
 @function book-top($width) {
-  $book-h: math.div(($width - $book-left) * $page-h, $page-w);
+  $book-h: calc((#{$width} - #{$book-left}) * #{math.div($page-h, $page-w)});
 
-  @return clamp(#{$book-top-min}, calc(100svh - #{$book-h + $index-area}), #{$book-top});
+  @return clamp(#{$book-top-min}, calc(100svh - #{$book-h} - #{$index-area}), #{$book-top});
 }
 
 .fv {

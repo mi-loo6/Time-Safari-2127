@@ -24,13 +24,13 @@
 
   // 画面の端から、中央のページの端まで
   &--left {
-    right: calc(50% + #{$pc-column-width * 0.5});
+    right: calc(50% + #{$pc-column-width} / 2);
     left: 0;
   }
 
   &--right {
     right: 0;
-    left: calc(50% + #{$pc-column-width * 0.5});
+    left: calc(50% + #{$pc-column-width} / 2);
   }
 
   // 背景のエンブレム（top / left は円の中心の位置）

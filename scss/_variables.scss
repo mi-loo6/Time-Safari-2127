@@ -22,7 +22,11 @@ $font-serif: "Noto Serif", serif;
 $font-size-base: 13px;    // 基本の本文の文字サイズ
 $font-weight-base: 700;   // 基本の本文の文字の太さ（bold）
 $page-max-width: 500px;   // PCで見たときのページ最大幅
-$pc-column-width: 380px;  // PC用レイアウト（左右が赤い背景）のときの中央の幅
+$pc-column-min: 380px;    // PC用レイアウト（左右が赤い背景）のときの中央の幅：いちばん狭いとき
+$pc-column-max: 600px;    // 　　〃　　　　　　　　　　　　　　　　　　　　　：いちばん広いとき
+$pc-side-min: 310px;      // 左右の赤い背景の最低限の幅（ロゴとボタンが入る幅）
+// 中央の幅：画面が広いほど広くなる（左右に $pc-side-min ずつ残して、380〜600px）
+$pc-column-width: clamp(#{$pc-column-min}, calc(100vw - #{$pc-side-min * 2}), #{$pc-column-max});
 $bp-pc: 1000px;           // これ以上の幅でPC用レイアウトにする
 $radius-section: 50px;    // セクションの角丸
 $wave-ratio: math.div(110, 375); // ヒーローの下の波の高さ（ページの横幅に対する割合）

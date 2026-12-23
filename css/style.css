@@ -75,7 +75,7 @@ small {
   .page {
     position: relative;
     z-index: 1;
-    max-width: 380px;
+    max-width: clamp(380px, 100vw - 620px, 600px);
     box-shadow: 0 0 24px rgba(0, 0, 0, 0.3);
   }
 }
@@ -102,12 +102,12 @@ small {
   }
 }
 .side--left {
-  right: calc(50% + 190px);
+  right: calc(50% + clamp(380px, 100vw - 620px, 600px) / 2);
   left: 0;
 }
 .side--right {
   right: 0;
-  left: calc(50% + 190px);
+  left: calc(50% + clamp(380px, 100vw - 620px, 600px) / 2);
 }
 .side__emblem {
   position: absolute;
@@ -157,12 +157,12 @@ small {
 }
 @media (min-width: 500px) {
   .fv__inner {
-    padding-top: clamp(24px, 100svh - 809.65625px, 80px);
+    padding-top: clamp(24px, 100svh - calc((500px - 25px) * 1.46875) - 112px, 80px);
   }
 }
 @media (min-width: 1000px) {
   .fv__inner {
-    padding-top: clamp(24px, 100svh - 633.40625px, 80px);
+    padding-top: clamp(24px, 100svh - calc((clamp(380px, 100vw - 620px, 600px) - 25px) * 1.46875) - 112px, 80px);
   }
 }
 .fv__bg {
@@ -1058,7 +1058,7 @@ html:has(.sw-body) {
 @media (min-width: 1000px) {
   .sw {
     position: relative;
-    max-width: 380px;
+    max-width: clamp(380px, 100vw - 620px, 600px);
     box-shadow: 0 0 24px rgba(0, 0, 0, 0.3);
   }
 }
