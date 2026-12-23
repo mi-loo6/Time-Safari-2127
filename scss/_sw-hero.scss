@@ -2,6 +2,7 @@
 // sw-hero（タイトル・イラスト・ページ内メニュー）
 // ==========================================================
 @use "variables" as *;
+@use "mixins" as *;
 
 .sw-hero {
   padding-top: 92px;
@@ -22,17 +23,119 @@
     letter-spacing: 0.14em;
   }
 
-  // イラストは画面の端から端まで
+  // イラストは画面の端から端まで（SVGをHTMLに直接書いて、建物ごとに動かす）
   &__image {
+    display: block;
     width: 100%;
-    margin-top: 9px;
+    height: auto;
+    margin-top: -2px;
+  }
+
+  // 建物：ページを開くと、奥から順番にポコッと出てくる
+  // --ox / --oy は建物の足元（SVGの座標）。そこを中心に弾む
+  &__part {
+    transform-box: view-box;
+    transform-origin: var(--ox) var(--oy);
+    animation: sw-hero-pop 0.7s $easing-pop both;
+    animation-delay: var(--delay);
+
+    &--tower1 {
+      --ox: 132px;
+      --oy: 139px;
+      --delay: 0.3s;
+    }
+
+    &--tower2 {
+      --ox: 169px;
+      --oy: 213px;
+      --delay: 0.55s;
+    }
+
+    &--spiral {
+      --ox: 292px;
+      --oy: 365px;
+      --delay: 0.8s;
+    }
+
+    &--monorail {
+      --ox: 161px;
+      --oy: 343px;
+      --delay: 1.05s;
+    }
+
+    &--dome {
+      --ox: 168px;
+      --oy: 423px;
+      --delay: 1.3s;
+    }
+  }
+
+  // UFO：建物が出そろったら、1機ずつ右から左へ飛んできて止まる
+  &__ufo {
+    animation: sw-hero-ufo 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+
+    // 1機目：右上の大きいUFO（光の尾つき）
+    &--1 {
+      animation-delay: 1.7s;
+    }
+
+    // 2機目：左上の小さいUFO
+    &--2 {
+      animation-delay: 1.95s;
+    }
+
+    // 3機目：下の小さいUFO
+    &--3 {
+      animation-delay: 2.2s;
+    }
+  }
+
+  // 「動きを減らす」設定のときは、最初から全部表示
+  @include reduced-motion {
+    &__part,
+    &__ufo {
+      animation: none;
+    }
   }
 
   &__nav {
     display: grid;
     gap: 13px;
     width: $sw-content;
-    margin: 45px auto 0;
+    margin: 47px auto 0;
     text-align: left;
+  }
+}
+
+// ぽんっと弾んで出てくる（小さい → 少し大きく → 元の大きさ）
+@keyframes sw-hero-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  80% {
+    transform: scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// 画面の右の外から、もとの位置まで飛んでくる
+@keyframes sw-hero-ufo {
+  from {
+    transform: translateX(260px);
+  }
+
+  to {
+    transform: translateX(0);
   }
 }

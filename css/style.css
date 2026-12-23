@@ -1160,17 +1160,92 @@ html:has(.sw-body) {
   letter-spacing: 0.14em;
 }
 .sw-hero__image {
+  display: block;
   width: 100%;
-  margin-top: 9px;
+  height: auto;
+  margin-top: -2px;
+}
+.sw-hero__part {
+  transform-box: view-box;
+  transform-origin: var(--ox) var(--oy);
+  animation: sw-hero-pop 0.7s cubic-bezier(0.25, 0.8, 0.4, 1) both;
+  animation-delay: var(--delay);
+}
+.sw-hero__part--tower1 {
+  --ox: 132px;
+  --oy: 139px;
+  --delay: 0.3s;
+}
+.sw-hero__part--tower2 {
+  --ox: 169px;
+  --oy: 213px;
+  --delay: 0.55s;
+}
+.sw-hero__part--spiral {
+  --ox: 292px;
+  --oy: 365px;
+  --delay: 0.8s;
+}
+.sw-hero__part--monorail {
+  --ox: 161px;
+  --oy: 343px;
+  --delay: 1.05s;
+}
+.sw-hero__part--dome {
+  --ox: 168px;
+  --oy: 423px;
+  --delay: 1.3s;
+}
+.sw-hero__ufo {
+  animation: sw-hero-ufo 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.sw-hero__ufo--1 {
+  animation-delay: 1.7s;
+}
+.sw-hero__ufo--2 {
+  animation-delay: 1.95s;
+}
+.sw-hero__ufo--3 {
+  animation-delay: 2.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-hero__part, .sw-hero__ufo {
+    animation: none;
+  }
 }
 .sw-hero__nav {
   display: grid;
   gap: 13px;
   width: 88%;
-  margin: 45px auto 0;
+  margin: 47px auto 0;
   text-align: left;
 }
 
+@keyframes sw-hero-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  80% {
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes sw-hero-ufo {
+  from {
+    transform: translateX(260px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
 .sw-about {
   width: 88%;
   margin: 0 auto;
