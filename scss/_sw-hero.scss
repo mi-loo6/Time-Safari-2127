@@ -1,0 +1,38 @@
+// ==========================================================
+// sw-hero（タイトル・イラスト・ページ内メニュー）
+// ==========================================================
+@use "variables" as *;
+
+.sw-hero {
+  padding-top: 92px;
+  text-align: center;
+
+  &__title {
+    font-family: $font-en;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: 0.035em;
+  }
+
+  &__lead {
+    margin-top: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  // イラストは画面の端から端まで
+  &__image {
+    width: 100%;
+    margin-top: 9px;
+  }
+
+  &__nav {
+    display: grid;
+    gap: 13px;
+    width: $sw-content;
+    margin: 45px auto 0;
+    text-align: left;
+  }
+}

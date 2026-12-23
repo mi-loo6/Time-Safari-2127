@@ -1,0 +1,43 @@
+// ==========================================================
+// sw-ticket（チケット受付）
+// ==========================================================
+@use "variables" as *;
+@use "mixins" as *;
+
+.sw-ticket {
+  padding-top: 48px;
+  text-align: center;
+
+  &__text {
+    margin-top: 31px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.8;
+    letter-spacing: 0.08em;
+  }
+
+  &__button {
+    display: grid;
+    place-items: center;
+    width: 80%; // 375pxのデザインで300px
+    height: 63px;
+    margin: 19px auto 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: $color-white;
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    background-color: $sw-orange;
+    border-radius: 999px;
+    transition: opacity 0.3s;
+
+    @include hover {
+      opacity: 0.85;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-white;
+      outline-offset: 3px;
+    }
+  }
+}

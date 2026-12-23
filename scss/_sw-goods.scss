@@ -1,0 +1,88 @@
+// ==========================================================
+// sw-goods（グッズ＆フード）
+// ==========================================================
+@use "variables" as *;
+
+.sw-goods {
+  padding: 84px 0 80px;
+  background-color: $sw-navy;
+  border-radius: 0 0 $sw-radius $sw-radius;
+
+  .sw-heading,
+  &__text,
+  &__list {
+    width: $sw-content;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  &__text {
+    margin-top: 31px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 2.03;
+  }
+
+  &__list {
+    display: grid;
+    gap: 15px;
+    margin-top: 48px;
+  }
+}
+
+.sw-goods-card {
+  padding: 20px 20px 22px;
+  color: $sw-black;
+  background-color: $sw-card;
+  border-radius: 10px;
+
+  &__head {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+
+  &__image {
+    flex-shrink: 0;
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  &__area {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  &__name {
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 15px;
+  }
+
+  &__tag {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    height: 26px;
+    padding: 0 12px;
+    font-size: 11px;
+    font-weight: 700;
+    background-color: $sw-chip;
+    border-radius: 5px;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+}

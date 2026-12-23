@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPIRAL WORLD | 舞台は2127年の未来型遊園地</title>
+  <meta name="description" content="懐かしさと未来が交差する、2127年の最新遊園地「SPIRAL WORLD」。時空を飛び越える超感覚アトラクション「TIME SAFARI」を体験しよう。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Mega:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Serif:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=20261223a">
+  <script src="../js/main.js?v=20261223a" defer></script>
+</head>
+<body class="sw-body">
+  <!-- 共通で使うアイコン -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" fill="currentColor" />
+    </symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+      <path d="M12.6 12 8 7.4 9.4 6l6 6-6 6L8 16.6z" fill="currentColor" />
+    </symbol>
+    <symbol id="icon-mood" viewBox="0 0 24 24">
+      <path d="M15.5 11a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm-7 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5zM11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" fill="currentColor" />
+    </symbol>
+  </svg>
+
+  <div class="sw">
+    <!-- メインビジュアル -->
+    <header class="sw-hero">
+      <h1 class="sw-hero__title">SPIRAL<br>WORLD</h1>
+      <p class="sw-hero__lead">舞台は2127年の未来型遊園地</p>
+      <img class="sw-hero__image" src="../img/spiral-world/hero.png" alt="タワーやドーム、モノレールが並ぶ未来の遊園地のイラスト" width="1125" height="1470">
+
+      <!-- ページ内のメニュー -->
+      <ul class="sw-hero__nav">
+        <li>
+          <a class="sw-button sw-button--black" href="#about">
+            <span class="sw-button__text">SPIRAL WORLDとは？</span>
+            <span class="sw-button__icon" aria-hidden="true"><svg><use href="#icon-chevron-down" /></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="sw-button sw-button--orange" href="#attraction">
+            <span class="sw-button__text">アトラクション</span>
+            <span class="sw-button__icon" aria-hidden="true"><svg><use href="#icon-chevron-down" /></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="sw-button sw-button--navy" href="#goods">
+            <span class="sw-button__text">グッズ・フード</span>
+            <span class="sw-button__icon" aria-hidden="true"><svg><use href="#icon-chevron-down" /></svg></span>
+          </a>
+        </li>
+      </ul>
+    </header>
+
+    <main>
+      <!-- SPIRAL WORLDとは？ -->
+      <section class="sw-about" id="about">
+        <h2 class="sw-about__title">懐かしさと未来が交差する、<br>2127年の最新遊園地</h2>
+        <p class="sw-about__text">
+          100年後の遊園地『SPIRAL WORLD』で、<br>
+          時空を飛び越える超感覚アトラクション<br>
+          100年後の遊園地『SPIRAL WORLD』で、<br>
+          時空を飛び越える超感覚アトラクション<br>
+          『TIME SAFARI』を 体験！生き物の生態を調査100年後の遊園地『SPIRAL WORLD』で、<br>
+          時空を飛び越える超感覚アトラクション<br>
+          『TIME SAFARI』を 体験！生き物の生態を調査
+        </p>
+      </section>
+
+      <!-- アトラクション（横にスライド） -->
+      <section class="sw-attraction" id="attraction" data-slider>
+        <h2 class="sw-heading">
+          <span class="sw-heading__en">ATTRACTION</span>
+          <span class="sw-heading__ja">アトラクション</span>
+        </h2>
+
+        <ul class="sw-attraction__list" data-slider-list>
+          <li class="sw-attraction__item">
+            <article class="sw-attraction-card">
+              <img class="sw-attraction-card__image" src="../img/spiral-world/attraction.png" alt="恐竜やマンモスが見えるドーム型のアトラクション" width="843" height="666">
+              <h3 class="sw-attraction-card__title">TIME SAFARI 2127</h3>
+              <p class="sw-attraction-card__text">時空を飛び越える超感覚アトラクション『TIME SAFARI』を 体験！生き物の生態を調査し、進化のヒミツを君の手で解き明かせ！</p>
+            </article>
+          </li>
+          <li class="sw-attraction__item">
+            <article class="sw-attraction-card">
+              <img class="sw-attraction-card__image" src="../img/spiral-world/attraction.png" alt="" width="843" height="666" loading="lazy">
+              <h3 class="sw-attraction-card__title">TIME SAFARI 2127</h3>
+              <p class="sw-attraction-card__text">ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト</p>
+            </article>
+          </li>
+          <li class="sw-attraction__item">
+            <article class="sw-attraction-card">
+              <img class="sw-attraction-card__image" src="../img/spiral-world/attraction.png" alt="" width="843" height="666" loading="lazy">
+              <h3 class="sw-attraction-card__title">TIME SAFARI 2127</h3>
+              <p class="sw-attraction-card__text">ダミーテキストダミーテキストダミーテキストダミーテキストダミーテキストダミーテキスト</p>
+            </article>
+          </li>
+        </ul>
+
+        <div class="sw-attraction__arrows">
+          <button class="sw-attraction__arrow sw-attraction__arrow--prev" type="button" aria-label="前のアトラクション" data-slider-prev>
+            <svg aria-hidden="true"><use href="#icon-chevron-right" /></svg>
+          </button>
+          <button class="sw-attraction__arrow" type="button" aria-label="次のアトラクション" data-slider-next>
+            <svg aria-hidden="true"><use href="#icon-chevron-right" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- グッズ・フード -->
+      <section class="sw-goods" id="goods">
+        <h2 class="sw-heading">
+          <span class="sw-heading__en">GOOD&amp;FOOD</span>
+          <span class="sw-heading__ja">グッズ＆フード</span>
+        </h2>
+        <p class="sw-goods__text">時空を飛び越える超感覚アトラクション『TIME SAFARI』を 体験！生き物の生態を調査し、進化のヒミツを君の手で解き明かせ！</p>
+
+        <ul class="sw-goods__list">
+          <!-- 同じ内容のカード（中身は仮） -->
+          <li class="sw-goods-card">
+            <div class="sw-goods-card__head">
+              <img class="sw-goods-card__image" src="../img/spiral-world/food.png" alt="" width="226" height="226" loading="lazy">
+              <div>
+                <p class="sw-goods-card__area">エリア名エリア名エリア名</p>
+                <h3 class="sw-goods-card__name">ワープ・コースター</h3>
+              </div>
+            </div>
+            <ul class="sw-goods-card__tags">
+              <li class="sw-goods-card__tag"><svg aria-hidden="true"><use href="#icon-mood" /></svg>お子様と楽しめる</li>
+              <li class="sw-goods-card__tag"><svg aria-hidden="true"><use href="#icon-mood" /></svg>ゲーム</li>
+            </ul>
+          </li>
+          <li class="sw-goods-card">
+            <div class="sw-goods-card__head">
+              <img class="sw-goods-card__image" src="../img/spiral-world/food.png" alt="" width="226" height="226" loading="lazy">
+              <div>
+                <p class="sw-goods-card__area">エリア名エリア名エリア名</p>
+                <h3 class="sw-goods-card__name">ワープ・コースター</h3>
+              </div>
+            </div>
+            <ul class="sw-goods-card__tags">
+              <li class="sw-goods-card__tag"><svg aria-hidden="true"><use href="#icon-mood" /></svg>お子様と楽しめる</li>
+              <li class="sw-goods-card__tag"><svg aria-hidden="true"><use href="#icon-mood" /></svg>ゲーム</li>
+            </ul>
+          </li>
+          <li class="sw-goods-card">
+            <div class="sw-goods-card__head">
+              <img class="sw-goods-card__image" src="../img/spiral-world/food.png" alt="" width="226" height="226" loading="lazy">
+              <div>
+                <p class="sw-goods-card__area">エリア名エリア名エリア名</p>
+                <h3 class="sw-goods-card__name">ワープ・コースター</h3>
+              </div>
+            </div>
+            <ul class="sw-goods-card__tags">
+              <li class="sw-goods-card__tag"><svg aria-hidden="true"><use href="#icon-mood" /></svg>お子様と楽しめる</li>
+              <li class="sw-goods-card__tag"><svg aria-hidden="true"><use href="#icon-mood" /></svg>ゲーム</li>
+            </ul>
+          </li>
+          <li class="sw-goods-card">
+            <div class="sw-goods-card__head">
+              <img class="sw-goods-card__image" src="../img/spiral-world/food.png" alt="" width="226" height="226" loading="lazy">
+              <div>
+                <p class="sw-goods-card__area">エリア名エリア名エリア名</p>
+                <h3 class="sw-goods-card__name">ワープ・コースター</h3>
+              </div>
+            </div>
+            <ul class="sw-goods-card__tags">
+              <li class="sw-goods-card__tag"><svg aria-hidden="true"><use href="#icon-mood" /></svg>お子様と楽しめる</li>
+              <li class="sw-goods-card__tag"><svg aria-hidden="true"><use href="#icon-mood" /></svg>ゲーム</li>
+            </ul>
+          </li>
+          <li class="sw-goods-card">
+            <div class="sw-goods-card__head">
+              <img class="sw-goods-card__image" src="../img/spiral-world/food.png" alt="" width="226" height="226" loading="lazy">
+              <div>
+                <p class="sw-goods-card__area">エリア名エリア名エリア名</p>
+                <h3 class="sw-goods-card__name">ワープ・コースター</h3>
+              </div>
+            </div>
+            <ul class="sw-goods-card__tags">
+              <li class="sw-goods-card__tag"><svg aria-hidden="true"><use href="#icon-mood" /></svg>お子様と楽しめる</li>
+              <li class="sw-goods-card__tag"><svg aria-hidden="true"><use href="#icon-mood" /></svg>ゲーム</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 園内マップ -->
+      <section class="sw-map">
+        <h2 class="sw-heading sw-heading--center">
+          <span class="sw-heading__en">MAP</span>
+          <span class="sw-heading__ja">園内マップ</span>
+        </h2>
+        <img class="sw-map__image" src="../img/spiral-world/map.png" alt="SPIRAL WORLDの園内マップ。中央のゲートから道が広がり、らせんのタワー、ドーム、2本のタワーがある" width="1125" height="690" loading="lazy">
+      </section>
+
+      <!-- チケット -->
+      <section class="sw-ticket">
+        <h2 class="sw-heading sw-heading--center">
+          <span class="sw-heading__en">TICKET</span>
+          <span class="sw-heading__ja">チケット受付</span>
+        </h2>
+        <p class="sw-ticket__text">未来創造展2027の入場には<br>事前受付が必要となります。</p>
+        <a class="sw-ticket__button" href="https://www.hal.ac.jp/nagoya/campuslife/ms" target="_blank" rel="noopener">未来創造展公式サイト</a>
+      </section>
+
+      <!-- よくある質問（押すと答えが開く） -->
+      <section class="sw-faq">
+        <h2 class="sw-heading sw-heading--center">
+          <span class="sw-heading__en">Q&amp;A</span>
+          <span class="sw-heading__ja">よくある質問</span>
+        </h2>
+
+        <div class="sw-faq__list">
+          <details class="sw-faq__item">
+            <summary class="sw-faq__question">応募方法を教えてください。</summary>
+            <p class="sw-faq__answer">未来創造展公式サイトから、事前受付を行ってください。</p>
+          </details>
+          <details class="sw-faq__item" open>
+            <summary class="sw-faq__question">入場料はかかりますか？</summary>
+            <p class="sw-faq__answer">ご利用になれます。<br>P7立体駐車場1F「車いす・ベビーカー貸出所」にて無料貸し出し（台数に限り有・先着順）を行っております。<br>また、公園各ゲート（備瀬ゲート、中央ゲート、南ゲート）と総合案内所（ハイサイプラザ）、そして各施設案内所でも、無料貸し出しを行なっています。</p>
+          </details>
+          <details class="sw-faq__item">
+            <summary class="sw-faq__question">学校関係者じゃなくても入場できますか？</summary>
+            <p class="sw-faq__answer">申し込みページから申し込みしていただければ、どなたでもご来場していただけます。</p>
+          </details>
+          <details class="sw-faq__item">
+            <summary class="sw-faq__question">会場はどこですか？</summary>
+            <p class="sw-faq__answer">総合校舎スパイラルタワーズ・名鉄グランドホテルです。</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sw-footer">
+      <p class="sw-footer__logo">SPIRAL<br>WORLD</p>
+      <p class="sw-footer__lead">舞台は2127年の未来型遊園地</p>
+      <ul class="sw-footer__links">
+        <li>
+          <a class="sw-button sw-button--black" href="https://x.com/timesafari_2127" target="_blank" rel="noopener">
+            <span class="sw-button__text">公式 X</span>
+            <span class="sw-button__icon" aria-hidden="true"><svg><use href="#icon-chevron-down" /></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="sw-button sw-button--navy" href="https://www.hal.ac.jp/nagoya/campuslife/ms" target="_blank" rel="noopener">
+            <span class="sw-button__text">未来創造展 公式サイト</span>
+            <span class="sw-button__icon" aria-hidden="true"><svg><use href="#icon-chevron-down" /></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="sw-button sw-button--red" href="../">
+            <span class="sw-button__text">TIME SAFARI TOP</span>
+            <span class="sw-button__icon" aria-hidden="true"><svg><use href="#icon-chevron-down" /></svg></span>
+          </a>
+        </li>
+      </ul>
+    </footer>
+  </div>
+</body>
+</html>

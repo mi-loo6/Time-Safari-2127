@@ -1,0 +1,32 @@
+// ==========================================================
+// sw-footer（ロゴと外部リンク）
+// ==========================================================
+@use "variables" as *;
+
+.sw-footer {
+  padding: 80px 0 44px;
+  text-align: center;
+
+  &__logo {
+    font-family: $font-en;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.133;
+    letter-spacing: 0.04em;
+  }
+
+  &__lead {
+    margin-top: 15px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  &__links {
+    display: grid;
+    gap: 13px;
+    width: $sw-content;
+    margin: 39px auto 0;
+    text-align: left;
+  }
+}

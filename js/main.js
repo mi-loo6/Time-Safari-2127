@@ -386,7 +386,39 @@
     apply();
   };
 
+  // ----------------------------------------------------------
+  // SPIRAL WORLD：アトラクションのカードを矢印ボタンで1枚ずつ動かす
+  // 端まで来たら反対側の端に戻る（指のスワイプは、CSSの横スクロールでそのまま動く）
+  // ----------------------------------------------------------
+  const initSlider = () => {
+    document.querySelectorAll('[data-slider]').forEach((root) => {
+      const list = root.querySelector('[data-slider-list]');
+      const prev = root.querySelector('[data-slider-prev]');
+      const next = root.querySelector('[data-slider-next]');
+      if (!list || !prev || !next) return;
+
+      // カード1枚＋すき間の幅
+      const step = () => {
+        const items = list.children;
+        return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : list.clientWidth;
+      };
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const move = (dir) => {
+        const max = list.scrollWidth - list.clientWidth;
+        let left = list.scrollLeft + dir * step();
+        if (dir > 0 && list.scrollLeft >= max - 1) left = 0; // 最後のカード → 最初へ
+        if (dir < 0 && list.scrollLeft <= 1) left = max; // 最初のカード → 最後へ
+        list.scrollTo({ left, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+      };
+
+      prev.addEventListener('click', () => move(-1));
+      next.addEventListener('click', () => move(1));
+    });
+  };
+
   initFv();
+  initSlider();
   initCountdown();
   initMarquee();
   initMarqueeDrag();

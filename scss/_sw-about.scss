@@ -1,0 +1,25 @@
+// ==========================================================
+// sw-about（SPIRAL WORLDとは？）
+// ==========================================================
+@use "variables" as *;
+
+.sw-about {
+  width: $sw-content;
+  margin: 0 auto;
+  padding-top: 63px;
+  scroll-margin-top: 21px;
+
+  &__title {
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 2.09;
+    letter-spacing: 0.055em;
+  }
+
+  &__text {
+    margin-top: 21px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 43px;
+  }
+}

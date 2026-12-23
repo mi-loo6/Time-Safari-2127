@@ -1,0 +1,29 @@
+// ==========================================================
+// sw-heading（英語の大きな見出し＋日本語の小見出し）
+// ==========================================================
+@use "variables" as *;
+
+.sw-heading {
+  display: grid;
+  gap: 12px;
+
+  &__en {
+    font-family: $font-en;
+    font-size: 37px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  &__ja {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.075em;
+  }
+
+  // 中央そろえ（マップ・チケット・Q&A）
+  &--center {
+    text-align: center;
+  }
+}

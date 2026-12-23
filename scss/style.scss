@@ -23,3 +23,16 @@
 @use "card";
 @use "band";
 @use "link-button";
+
+// SPIRAL WORLD（下層ページ：spiral-world/index.html）
+@use "sw-base";
+@use "sw-heading";
+@use "sw-button";
+@use "sw-hero";
+@use "sw-about";
+@use "sw-attraction";
+@use "sw-goods";
+@use "sw-map";
+@use "sw-ticket";
+@use "sw-faq";
+@use "sw-footer";

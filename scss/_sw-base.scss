@@ -1,0 +1,37 @@
+// ==========================================================
+// SPIRAL WORLD（下層ページ）の土台
+// ==========================================================
+@use "variables" as *;
+@use "mixins" as *;
+
+.sw-body {
+  color: $color-white;
+
+  // PCでは中央のページの外側を濃い青緑にする
+  @include pc {
+    background-color: $sw-navy;
+  }
+}
+
+// ページ内リンクでなめらかにスクロール
+html:has(.sw-body) {
+  scroll-behavior: smooth;
+
+  @include reduced-motion {
+    scroll-behavior: auto;
+  }
+}
+
+.sw {
+  max-width: $page-max-width;
+  margin: 0 auto;
+  overflow: hidden;
+  overflow: clip;
+  background-color: $sw-teal;
+
+  @include pc {
+    position: relative;
+    max-width: $pc-column-width;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.3);
+  }
+}

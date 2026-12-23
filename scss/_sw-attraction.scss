@@ -1,0 +1,110 @@
+// ==========================================================
+// sw-attraction（アトラクション：横にスライドするカード）
+// 指で横にスワイプ、または矢印ボタンで1枚ずつ動く（js/main.js の initSlider）
+// ==========================================================
+@use "sass:math";
+@use "variables" as *;
+@use "mixins" as *;
+
+
+.sw-attraction {
+  margin-top: 94px;
+  padding: 85px 0 62px;
+  background-color: $sw-orange;
+  border-radius: $sw-radius $sw-radius 0 0;
+
+  .sw-heading {
+    width: $sw-content;
+    margin: 0 auto;
+  }
+
+  // カードの列（はみ出した分は横スクロール）
+  &__list {
+    display: flex;
+    gap: 20px;
+    margin-top: 36px;
+    padding: 0 calc((100% - #{$sw-content}) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 calc((100% - #{$sw-content}) / 2);
+    scrollbar-width: none; // スクロールバーは隠す
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__item {
+    flex-shrink: 0;
+    width: math.percentage(math.div(281, 330)); // 375pxのデザインで281px（コンテンツ幅330pxに対して）
+    padding-top: 12px; // 上にはみ出すイラストの分
+    scroll-snap-align: start;
+  }
+
+  &__arrows {
+    display: flex;
+    gap: 48px;
+    justify-content: flex-end;
+    width: $sw-content;
+    margin: 17px auto 0;
+  }
+
+  &__arrow {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    color: $sw-orange;
+    cursor: pointer;
+    background-color: $color-white;
+    border: 0;
+    border-radius: 50%;
+    transition: opacity 0.3s;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    &--prev svg {
+      transform: scaleX(-1);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-white;
+      outline-offset: 3px;
+    }
+  }
+}
+
+.sw-attraction-card {
+  display: flow-root; // 中のイラストのマイナスのmarginがカードの外まで効くように
+  height: 100%;
+  padding-bottom: 25px;
+  color: $sw-black;
+  background-color: $color-white;
+  border-radius: 10px;
+
+  // イラストの塔の先は、カードの上にはみ出させる
+  &__image {
+    width: 100%;
+    margin-top: -12px;
+  }
+
+  &__title {
+    margin: 14px 18px 0;
+    font-family: $font-en;
+    font-size: 17.5px;
+    font-weight: 700;
+    color: $sw-orange;
+    letter-spacing: 0.02em;
+  }
+
+  &__text {
+    margin: 12px 18px 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 19.2px;
+  }
+}

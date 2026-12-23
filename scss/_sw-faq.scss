@@ -1,0 +1,121 @@
+// ==========================================================
+// sw-faq（よくある質問：押すと答えが開く）
+// HTMLの <details> を使うので、JSなしで開け閉めできる
+// ==========================================================
+@use "variables" as *;
+
+$mark: 45px;      // Q・A・＋の丸の大きさ
+$mark-gap: 10px;  // カードの端から丸までの距離
+$text-left: 74px; // カードの左端から文章までの距離
+
+// Q・A の丸
+@mixin mark($letter) {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: $mark;
+  height: $mark;
+  font-family: $font-en;
+  font-size: 21px;
+  font-weight: 700;
+  color: $color-white;
+  content: $letter;
+  background-color: $sw-teal;
+  border-radius: 50%;
+}
+
+.sw-faq {
+  padding: 50px 0 0;
+
+  &__list {
+    display: grid;
+    gap: 15px;
+    width: $sw-content;
+    margin: 31px auto 0;
+  }
+
+  &__item {
+    color: $sw-black;
+  }
+
+  &__question {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 85px;
+    padding: 10px $mark-gap;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+    background-color: $color-white;
+    border-radius: 10px;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      margin-right: $text-left - $mark-gap - $mark - 10px; // 文章の左端をそろえる
+      @include mark("Q");
+    }
+
+    // 右の＋（開いているときは −）
+    &::after {
+      flex-shrink: 0;
+      width: $mark;
+      height: $mark;
+      margin-left: auto;
+      content: "";
+      background:
+        linear-gradient($color-white, $color-white) center / 20px 4px no-repeat,
+        linear-gradient($color-white, $color-white) center / 4px 20px no-repeat,
+        $sw-orange;
+      border-radius: 50%;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $sw-navy;
+      outline-offset: 3px;
+      border-radius: 10px;
+    }
+  }
+
+  &__item[open] &__question::after {
+    background:
+      linear-gradient($color-white, $color-white) center / 20px 4px no-repeat,
+      $sw-orange;
+  }
+
+  &__answer {
+    position: relative;
+    min-height: $mark + 20px + 24px;
+    padding: 22px 22px 18px $text-left;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 22px;
+    letter-spacing: 0.04em;
+    background-color: $color-white;
+    border-radius: 10px; // 質問と答えを、角の丸い2枚のカードとして並べる
+
+    &::before {
+      position: absolute;
+      top: 20px;
+      left: $mark-gap;
+      @include mark("A");
+    }
+
+    // 質問と答えの境目の点線
+    &::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 1px;
+      content: "";
+      background: repeating-linear-gradient(90deg, $sw-black 0 3.5px, transparent 3.5px 6.3px);
+    }
+  }
+}

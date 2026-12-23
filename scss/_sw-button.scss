@@ -1,0 +1,76 @@
+// ==========================================================
+// sw-button（右に白い丸の矢印がついたカプセル型のボタン）
+// ==========================================================
+@use "variables" as *;
+@use "mixins" as *;
+
+.sw-button {
+  $root: &;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 10px 0 30px;
+  font-size: 14px;
+  font-weight: 700;
+  color: $color-white;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  background-color: var(--sw-button-color);
+  border-radius: 999px;
+  transition: opacity 0.3s;
+
+  // 白い丸（中の矢印はボタンと同じ色）
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    color: var(--sw-button-color);
+    background-color: $color-white;
+    border-radius: 50%;
+    transition: transform 0.3s $easing;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  @include hover {
+    opacity: 0.85;
+
+    #{$root}__icon {
+      transform: translateY(2px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-white;
+    outline-offset: 3px;
+  }
+
+  // 色の種類
+  &--black {
+    --sw-button-color: #{$sw-black};
+  }
+
+  &--orange {
+    --sw-button-color: #{$sw-orange};
+  }
+
+  &--navy {
+    --sw-button-color: #{$sw-navy};
+  }
+
+  &--red {
+    --sw-button-color: #{$sw-red};
+
+    // デザインに合わせて、矢印だけ濃い青緑にする
+    #{$root}__icon {
+      color: $sw-navy;
+    }
+  }
+}
