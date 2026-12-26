@@ -1554,8 +1554,11 @@ html:has(.sw-body) {
 }
 .sw-faq__answer {
   position: relative;
-  min-height: 89px;
-  padding: 22px 22px 18px 74px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 85px;
+  padding: 10px 22px 10px 10px;
   font-size: 14px;
   font-weight: 700;
   line-height: 22px;
@@ -1564,9 +1567,7 @@ html:has(.sw-body) {
   border-radius: 10px;
 }
 .sw-faq__answer::before {
-  position: absolute;
-  top: 20px;
-  left: 10px;
+  margin-right: 9px;
   display: grid;
   place-items: center;
   flex-shrink: 0;

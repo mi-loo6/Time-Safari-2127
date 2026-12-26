@@ -89,10 +89,14 @@ $text-left: 74px; // カードの左端から文章までの距離
       $sw-orange;
   }
 
+  // 答え：質問と同じく、Aの丸と文章を上下の真ん中にそろえる（1行でも複数行でも）
   &__answer {
     position: relative;
-    min-height: $mark + 20px + 24px;
-    padding: 22px 22px 18px $text-left;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 85px;
+    padding: 10px 22px 10px $mark-gap;
     font-size: 14px;
     font-weight: 700;
     line-height: 22px;
@@ -101,9 +105,7 @@ $text-left: 74px; // カードの左端から文章までの距離
     border-radius: 10px; // 質問と答えを、角の丸い2枚のカードとして並べる
 
     &::before {
-      position: absolute;
-      top: 20px;
-      left: $mark-gap;
+      margin-right: $text-left - $mark-gap - $mark - 10px; // 質問の文章と左端をそろえる
       @include mark("A");
     }
 
