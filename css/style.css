@@ -1258,6 +1258,7 @@ html:has(.sw-body) {
   font-weight: 700;
   line-height: 2.09;
   letter-spacing: 0.055em;
+  text-align: center;
 }
 .sw-about__text {
   margin-top: 21px;
