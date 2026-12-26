@@ -89,12 +89,6 @@ $index-area: $index-gap + $index-size + $index-bottom;
         calc((100svh - #{$book-top-min + $index-area}) * #{$page-w} / #{$page-h})
       );
     }
-
-    // PC（1000px〜）は縮めずに左25pxの余白を守る
-    // 画面の高さが足りないときは、スマホと同じくアイコンが下で切れる（ユーザー確認済み）
-    @include pc {
-      width: calc(100% - #{$book-left});
-    }
   }
 
   &__pages {
