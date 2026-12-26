@@ -1293,7 +1293,7 @@ html:has(.sw-body) {
 .sw-attraction__item {
   flex-shrink: 0;
   width: 85.1515151515%;
-  padding-top: 12px;
+  padding-top: 15px;
   scroll-snap-align: start;
 }
 .sw-attraction__arrows {
@@ -1336,9 +1336,28 @@ html:has(.sw-body) {
   background-color: #fff;
   border-radius: 10px;
 }
+.sw-attraction-card__visual {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 228px;
+  margin-top: -15px;
+}
 .sw-attraction-card__image {
-  width: 100%;
-  margin-top: -12px;
+  flex-shrink: 0;
+  width: auto;
+  max-width: none;
+}
+.sw-attraction-card__image--dome {
+  height: 219px;
+  margin-bottom: 9px;
+}
+.sw-attraction-card__image--tower {
+  height: 228px;
+}
+.sw-attraction-card__image--monorail {
+  height: 202px;
+  margin-bottom: 17px;
 }
 .sw-attraction-card__title {
   margin: 14px 18px 0;

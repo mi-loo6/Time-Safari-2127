@@ -37,7 +37,7 @@
   &__item {
     flex-shrink: 0;
     width: math.percentage(math.div(281, 330)); // 375pxのデザインで281px（コンテンツ幅330pxに対して）
-    padding-top: 12px; // 上にはみ出すイラストの分
+    padding-top: 15px; // 上にはみ出すイラストの分
     scroll-snap-align: start;
   }
 
@@ -86,10 +86,37 @@
   background-color: $color-white;
   border-radius: 10px;
 
-  // イラストの塔の先は、カードの上にはみ出させる
+  // イラストの枠（塔の先はカードの上に15pxはみ出す）
+  // イラストは枠の下中央にそろえ、高さはアトラクションごとに決める
+  &__visual {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 228px;
+    margin-top: -15px;
+  }
+
   &__image {
-    width: 100%;
-    margin-top: -12px;
+    flex-shrink: 0;
+    width: auto;
+    max-width: none;
+
+    // ドーム（TIME SAFARI 2127）
+    &--dome {
+      height: 219px;
+      margin-bottom: 9px;
+    }
+
+    // タワー（WARP Corster）
+    &--tower {
+      height: 228px;
+    }
+
+    // モノレール（Sweets factory）
+    &--monorail {
+      height: 202px;
+      margin-bottom: 17px;
+    }
   }
 
   &__title {
