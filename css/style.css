@@ -186,6 +186,11 @@ small {
     width: min(100% - 25px, (100svh - 136px) * 704 / 1034);
   }
 }
+@media (min-width: 1000px) {
+  .fv__book {
+    width: calc(100% - 25px);
+  }
+}
 .fv__pages {
   position: absolute;
   inset: 0;
